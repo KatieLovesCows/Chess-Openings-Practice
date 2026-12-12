@@ -428,12 +428,18 @@
 
     .error-msg {
       color: #fca5a5;
-      font-size: 0.82rem;
+      background: var(--bad-bg);
+      border: 1px solid var(--bad);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
   <main class="app">
+    <div id="boot-error" class="container error-msg hidden"></div>
+
     <!-- HOME VIEW -->
     <section id="home-view" class="container">
       <div class="home-header">
@@ -544,13 +550,27 @@
   </main>
 
   <script type="module">
-    import { Chessground } from 'https://cdn.jsdelivr.net/npm/chessground@9.2.1/dist/chessground.min.js';
-    import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
+    const bootErrorEl = document.getElementById('boot-error');
+    function showBootError(msg) {
+      bootErrorEl.textContent = msg;
+      bootErrorEl.classList.remove('hidden');
+    }
+
+    let Chessground, Chess;
+    try {
+      const [cgMod, chessMod] = await Promise.all([
+        import('https://esm.sh/chessground@9.2.1'),
+        import('https://esm.sh/chess.js@1.4.0')
+      ]);
+      Chessground = cgMod.Chessground;
+      Chess = chessMod.Chess;
+    } catch (err) {
+      showBootError('Failed to load chess libraries from CDN. Please check your internet connection and refresh. Details: ' + err.message);
+      throw err;
+    }
 
     // =========================================================================
     // 1. PERMANENT OPENINGS LIBRARY
-    // To add a friend's Chess.com PGN permanently for everyone, paste a new
-    // object here with { id, name, defaultSide, pgn }.
     // =========================================================================
     const DEFAULT_OPENINGS = [
       {
@@ -589,7 +609,6 @@
     }
 
     function tokenizePgnBody(pgnText) {
-      // Strip header lines
       const body = pgnText.replace(/^\s*\[[^\]]*\]\s*$/gm, ' ');
       const tokens = [];
       let i = 0;
@@ -602,7 +621,6 @@
           continue;
         }
 
-        // Comment block {...}
         if (ch === '{') {
           const end = body.indexOf('}', i + 1);
           if (end === -1) {
@@ -614,14 +632,12 @@
           continue;
         }
 
-        // Semicolon line comment ;...
         if (ch === ';') {
           const end = body.indexOf('\n', i + 1);
           i = end === -1 ? body.length : end + 1;
           continue;
         }
 
-        // Variation start / end
         if (ch === '(') {
           tokens.push({ type: 'lparen' });
           i++;
@@ -633,21 +649,18 @@
           continue;
         }
 
-        // NAGs like $1, $2
         if (ch === '$') {
           i++;
           while (i < body.length && /\d/.test(body[i])) i++;
           continue;
         }
 
-        // Read word token
         let start = i;
         while (i < body.length && !/[\s{}()]/.test(body[i])) {
           i++;
         }
         const word = body.slice(start, i);
 
-        // Skip move numbers (e.g., "1.", "12...", "1...e5" split) and game results
         if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(word)) continue;
         const strippedMoveNum = word.replace(/^\d+\.(?:\.\.)?/, '');
         if (!strippedMoveNum) continue;
@@ -680,7 +693,6 @@
 
           if (tok.type === 'lparen') {
             index++;
-            // A variation in PGN branches from the position BEFORE the last move played
             const branchFen = lastMoveNode ? lastMoveNode.fenBefore : simGame.fen();
             parseSequence(previousParent, branchFen);
             continue;
@@ -698,7 +710,6 @@
 
           if (tok.type === 'san') {
             index++;
-            // Clean Chess.com annotations like !, ?, !?, ?!
             const cleanSan = tok.value.replace(/[!?]+$/g, '');
             const fenBefore = simGame.fen();
             const moveObj = simGame.move(cleanSan);
@@ -706,7 +717,6 @@
               throw new Error(`Invalid or illegal move in PGN: "${tok.value}"`);
             }
 
-            // Merge with existing child if the same move already exists at this node
             let node = currentParent.children.find((c) => c.san === moveObj.san);
             if (!node) {
               node = {
@@ -754,7 +764,11 @@
     }
 
     function saveCustomOpenings(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        // Ignore storage quota / private mode errors
+      }
     }
 
     function getAllOpenings() {
@@ -801,7 +815,7 @@
     const summaryReviewListEl = document.getElementById('summary-review-list');
 
     const game = new Chess();
-    let activeOpening = null;
+    let ground = null;
     let activeTree = null;
     let userColor = 'white';
     let orientation = 'white';
@@ -809,11 +823,38 @@
     let isLocked = false;
     let pendingTimeout = null;
 
-    // Branch attempt metrics
     let turnHadMistakeOrHelp = false;
     let totalUserMoves = 0;
     let firstTryCorrectMoves = 0;
-    let missedMoveRecords = []; // { moveLabel, expected, reason }
+    let missedMoveRecords = [];
+
+    function ensureBoardInitialized() {
+      if (ground) return;
+      ground = Chessground(document.getElementById('board'), {
+        fen: game.fen(),
+        orientation,
+        coordinates: true,
+        movable: {
+          free: false,
+          color: 'white',
+          dests: new Map(),
+          showDests: true,
+          events: {
+            after: onUserMove
+          }
+        },
+        draggable: {
+          enabled: true,
+          showGhost: true
+        },
+        selectable: {
+          enabled: true
+        },
+        drawable: {
+          enabled: true
+        }
+      });
+    }
 
     // =========================================================================
     // 5. HOME SCREEN & IMPORTER LOGIC
@@ -823,6 +864,14 @@
       practiceView.classList.add('hidden');
       homeView.classList.remove('hidden');
       renderOpeningList();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function renderOpeningList() {
@@ -875,14 +924,6 @@
         card.appendChild(actions);
         openingListEl.appendChild(card);
       }
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     toggleImportBtn.addEventListener('click', () => {
@@ -968,7 +1009,6 @@
         return;
       }
 
-      activeOpening = openingObj;
       userColor = openingObj.defaultSide === 'black' ? 'black' : 'white';
       activeOpeningNameEl.textContent = openingObj.name;
 
@@ -978,6 +1018,8 @@
       homeView.classList.add('hidden');
       practiceView.classList.remove('hidden');
 
+      ensureBoardInitialized();
+      ground.redrawAll();
       startDrill();
     }
 
@@ -1036,6 +1078,7 @@
     }
 
     function syncBoard(lastMove = null, shapes = []) {
+      if (!ground) return;
       const turnColor = game.turn() === 'w' ? 'white' : 'black';
       const canUserMove = !isLocked && turnColor === userColor && currentNode && currentNode.children.length > 0;
 
@@ -1212,3 +1255,109 @@
       syncBoard(ground.state.lastMove, arrows);
 
       setStatus(
+        'warn',
+        `Answer: ${answerList}`,
+        'Play the highlighted move on the board to continue.',
+        []
+      );
+    }
+
+    function onUserMove(orig, dest) {
+      if (isLocked) {
+        syncBoard(ground.state.lastMove);
+        return;
+      }
+
+      const candidate = game.move({ from: orig, to: dest, promotion: 'q' });
+      if (!candidate) {
+        syncBoard(ground.state.lastMove);
+        return;
+      }
+
+      const matchedChild = currentNode.children.find((child) => child.san === candidate.san);
+
+      if (matchedChild) {
+        totalUserMoves++;
+        if (!turnHadMistakeOrHelp) {
+          firstTryCorrectMoves++;
+        }
+        turnHadMistakeOrHelp = false;
+
+        currentNode = matchedChild;
+        syncBoard([orig, dest], []);
+
+        if (currentNode.children.length === 0) {
+          showBranchSummary();
+        } else {
+          setStatus('good', `Correct! (${candidate.san})`, 'Advancing...');
+          pendingTimeout = setTimeout(() => {
+            advanceAfterUserTurn();
+          }, 320);
+        }
+      } else {
+        game.undo();
+        syncBoard(ground.state.lastMove, []);
+        handleWrongMove(candidate.san);
+      }
+    }
+
+    function startDrill() {
+      if (pendingTimeout) clearTimeout(pendingTimeout);
+      const startFen = activeTree.headers.FEN;
+      if (startFen) {
+        game.load(startFen);
+      } else {
+        game.reset();
+      }
+
+      currentNode = activeTree.root;
+      isLocked = false;
+      orientation = userColor;
+
+      turnHadMistakeOrHelp = false;
+      totalUserMoves = 0;
+      firstTryCorrectMoves = 0;
+      missedMoveRecords = [];
+
+      summaryCardEl.classList.add('hidden');
+      statusCardEl.classList.remove('hidden');
+      boardControlsEl.classList.remove('hidden');
+
+      syncBoard(null, []);
+
+      const sideToMove = game.turn() === 'w' ? 'white' : 'black';
+      if (sideToMove === userColor) {
+        promptUserTurn(`You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`);
+      } else {
+        advanceAfterUserTurn();
+      }
+    }
+
+    playWhiteBtn.addEventListener('click', () => {
+      userColor = 'white';
+      playWhiteBtn.classList.add('active');
+      playBlackBtn.classList.remove('active');
+      startDrill();
+    });
+
+    playBlackBtn.addEventListener('click', () => {
+      userColor = 'black';
+      playBlackBtn.classList.add('active');
+      playWhiteBtn.classList.remove('active');
+      startDrill();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', startDrill);
+    document.getElementById('retry-branch-btn').addEventListener('click', startDrill);
+    document.getElementById('back-home-btn').addEventListener('click', showHome);
+    document.getElementById('summary-home-btn').addEventListener('click', showHome);
+
+    document.getElementById('flip-btn').addEventListener('click', () => {
+      orientation = orientation === 'white' ? 'black' : 'white';
+      if (ground) ground.set({ orientation });
+    });
+
+    showHome();
+  </script>
+</body>
+</html>
