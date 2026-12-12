@@ -407,8 +407,21 @@
     }
 
     function updateMoveHistory() {
-      const pgn = game.pgn();
-      movesPlayedEl.textContent = pgn ? `Line: ${pgn}` : 'Line: Start';
+      const history = game.history();
+      if (history.length === 0) {
+        movesPlayedEl.textContent = 'Line: Start';
+        return;
+      }
+
+      const formatted = [];
+      for (let i = 0; i < history.length; i += 2) {
+        const moveNum = Math.floor(i / 2) + 1;
+        const whiteMove = history[i];
+        const blackMove = history[i + 1];
+        formatted.push(blackMove ? `${moveNum}. ${whiteMove} ${blackMove}` : `${moveNum}. ${whiteMove}`);
+      }
+
+      movesPlayedEl.textContent = `Line: ${formatted.join(' ')}`;
       movesPlayedEl.scrollLeft = movesPlayedEl.scrollWidth;
     }
 
@@ -535,7 +548,6 @@
 
     function handleWrongMove(attemptedSan) {
       const expectedNodes = currentNode.children;
-      const primaryExpected = expectedNodes[0];
 
       setStatus(
         'bad',
