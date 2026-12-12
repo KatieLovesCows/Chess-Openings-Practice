@@ -125,6 +125,14 @@
       line-height: 1.3;
     }
 
+    .badge-group {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
     .badge {
       font-size: 0.72rem;
       font-weight: 600;
@@ -142,6 +150,12 @@
       background: rgba(59, 130, 246, 0.14);
     }
 
+    .badge.done {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
     .opening-preview {
       font-size: 0.8rem;
       color: var(--muted);
@@ -153,6 +167,72 @@
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
+    }
+
+    .last-updated {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.78;
+      padding-top: 0.25rem;
+    }
+
+    /* Branch Picker */
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .picker-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .branch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .branch-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .branch-row.skipped {
+      opacity: 0.62;
+      border-style: dashed;
+    }
+
+    .branch-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .branch-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+
+    .branch-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.3;
     }
 
     /* PGN Importer Form */
@@ -483,6 +563,7 @@
       </div>
 
       <div id="opening-list" class="opening-list"></div>
+      <div class="last-updated">Updated Dec 12, 2026, 5:23 PM EST</div>
     </section>
 
     <!-- PRACTICE VIEW -->
@@ -501,50 +582,75 @@
         </div>
       </div>
 
-      <div class="board-frame">
-        <div id="board"></div>
-      </div>
-
-      <div id="moves-played" class="moves-played">Line: Start</div>
-
-      <section id="status-card" class="status-card" aria-live="polite">
-        <div id="status-title" class="status-title">Your turn</div>
-        <div id="status-detail" class="status-detail">Play the first move of the opening.</div>
-        <div id="action-row" class="action-row"></div>
+      <!-- Branch Picker Card (shown when picking a branch or deciding whether to practice all) -->
+      <section id="branch-picker-card" class="card hidden" style="width: 100%;">
+        <div class="picker-header">
+          <h2 id="picker-title">Choose a Branch</h2>
+          <button id="picker-back-btn" type="button" class="small">Back</button>
+        </div>
+        <p id="picker-subtitle" class="opening-preview"></p>
+        <div class="picker-subbar">
+          <span id="picker-progress-text">0 / 0 completed</span>
+          <div class="opening-actions">
+            <button id="unskip-all-btn" type="button" class="small hidden">Unskip All</button>
+            <button id="practice-all-btn" type="button" class="small primary">Practice All</button>
+          </div>
+        </div>
+        <div id="picker-empty-msg" class="error-msg hidden">
+          All branches here are marked as skipped. Tap "Unskip All" or unskip one below to practice.
+        </div>
+        <div id="branch-list" class="branch-list"></div>
       </section>
 
-      <!-- End-of-Branch Summary Card -->
-      <section id="summary-card" class="card hidden" style="width: 100%;">
-        <h2>Branch Summary</h2>
-        <div class="summary-grid">
-          <div class="stat-box">
-            <div id="stat-total" class="stat-value">0</div>
-            <div class="stat-label">Your Moves</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-accuracy" class="stat-value">100%</div>
-            <div class="stat-label">First-Try Accuracy</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-helped" class="stat-value">0</div>
-            <div class="stat-label">Missed / Hints</div>
-          </div>
+      <div id="board-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
+        <div class="board-frame">
+          <div id="board"></div>
         </div>
-        <div id="summary-review-section">
-          <p class="opening-preview" style="margin-bottom: 0.35rem; font-weight: 600; color: var(--text);">
-            Moves to Review:
-          </p>
-          <ul id="summary-review-list" class="review-list"></ul>
-        </div>
-        <div class="opening-actions">
-          <button id="retry-branch-btn" type="button" class="primary">Retry Branch</button>
-          <button id="summary-home-btn" type="button">Back to Home</button>
-        </div>
-      </section>
 
-      <div id="board-controls" class="controls">
-        <button id="reset-btn" type="button" class="primary">Restart Line</button>
-        <button id="flip-btn" type="button">Flip Board</button>
+        <div id="moves-played" class="moves-played">Line: Start</div>
+
+        <section id="status-card" class="status-card" aria-live="polite">
+          <div id="status-title" class="status-title">Your turn</div>
+          <div id="status-detail" class="status-detail">Play the first move of the opening.</div>
+          <div id="action-row" class="action-row"></div>
+        </section>
+
+        <!-- End-of-Branch Summary Card -->
+        <section id="summary-card" class="card hidden" style="width: 100%;">
+          <h2 id="summary-heading">Branch Summary</h2>
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div id="stat-total" class="stat-value">0</div>
+              <div class="stat-label">Your Moves</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-accuracy" class="stat-value">100%</div>
+              <div class="stat-label">First-Try Accuracy</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-helped" class="stat-value">0</div>
+              <div class="stat-label">Missed / Hints</div>
+            </div>
+          </div>
+          <div id="summary-review-section">
+            <p class="opening-preview" style="margin-bottom: 0.35rem; font-weight: 600; color: var(--text);">
+              Moves to Review:
+            </p>
+            <ul id="summary-review-list" class="review-list"></ul>
+          </div>
+          <div class="opening-actions">
+            <button id="next-uncompleted-btn" type="button" class="small hidden">Next Uncompleted</button>
+            <button id="next-queued-btn" type="button" class="primary hidden">Next Branch in Queue</button>
+            <button id="retry-branch-btn" type="button" class="primary">Retry Branch</button>
+            <button id="choose-branch-btn" type="button" class="small">Branches</button>
+            <button id="summary-home-btn" type="button">Home</button>
+          </div>
+        </section>
+
+        <div id="board-controls" class="controls">
+          <button id="reset-btn" type="button" class="primary">Restart Line</button>
+          <button id="flip-btn" type="button">Flip Board</button>
+        </div>
       </div>
     </section>
   </main>
@@ -600,9 +706,10 @@
     ];
 
     const STORAGE_KEY = 'chess_openings_custom_v1';
+    const PROGRESS_KEY = 'chess_openings_progress_v1';
 
     // =========================================================================
-    // 2. CHESS.COM PGN PARSER (Supports recursive (...) variations & {comments})
+    // 2. CHESS.COM PGN PARSER & BRANCH TREE ANNOTATOR
     // =========================================================================
     function extractHeaders(pgnText) {
       const headers = {};
@@ -677,16 +784,53 @@
       return tokens;
     }
 
+    function formatMovePly(plyIndex, san) {
+      const moveNum = Math.floor(plyIndex / 2) + 1;
+      return plyIndex % 2 === 0 ? `${moveNum}. ${san}` : `${moveNum}... ${san}`;
+    }
+
+    function annotateTree(root) {
+      const leafNodes = [];
+
+      function walk(node, pathNodes) {
+        if (node.children.length === 0) {
+          const leafId = pathNodes.map((n) => n.san).join('_') || 'root';
+          const shortLine = pathNodes
+            .map((n, idx) => formatMovePly(idx, n.san))
+            .join(' ');
+          node.leafId = leafId;
+          node.shortLine = shortLine;
+          leafNodes.push(node);
+          return [node];
+        }
+
+        const collectedLeaves = [];
+        for (const child of node.children) {
+          const childLeaves = walk(child, [...pathNodes, child]);
+          collectedLeaves.push(...childLeaves);
+        }
+        node.leafNodes = collectedLeaves;
+        node.leafIds = collectedLeaves.map((l) => l.leafId);
+        return collectedLeaves;
+      }
+
+      walk(root, []);
+      root.leafNodes = leafNodes;
+      root.leafIds = leafNodes.map((l) => l.leafId);
+      return leafNodes;
+    }
+
     function parsePgnToTree(pgnText) {
       const headers = extractHeaders(pgnText);
       const tokens = tokenizePgnBody(pgnText);
-      const root = { children: [] };
+      const root = { children: [], san: 'Start', ply: -1 };
       let index = 0;
 
-      function parseSequence(startParentNode, startFen) {
+      function parseSequence(startParentNode, startFen, startPly) {
         let currentParent = startParentNode;
         let lastMoveNode = null;
         let previousParent = startParentNode;
+        let ply = startPly;
         const simGame = new Chess(startFen);
 
         while (index < tokens.length) {
@@ -700,7 +844,8 @@
           if (tok.type === 'lparen') {
             index++;
             const branchFen = lastMoveNode ? lastMoveNode.fenBefore : simGame.fen();
-            parseSequence(previousParent, branchFen);
+            const branchPly = lastMoveNode ? lastMoveNode.ply : ply;
+            parseSequence(previousParent, branchFen, branchPly);
             continue;
           }
 
@@ -716,7 +861,7 @@
 
           if (tok.type === 'san') {
             index++;
-            const cleanSan = tok.value.replace(/[!?]+$/g, '');
+            const cleanSan = tok.value.replace(/(\$\d+|[!?]+)+$/g, '');
             const fenBefore = simGame.fen();
             const moveObj = simGame.move(cleanSan);
             if (!moveObj) {
@@ -727,6 +872,7 @@
             if (!node) {
               node = {
                 san: moveObj.san,
+                ply,
                 fenBefore,
                 hint: '',
                 children: []
@@ -737,16 +883,19 @@
             previousParent = currentParent;
             lastMoveNode = node;
             currentParent = node;
+            ply++;
           }
         }
       }
 
       const initialFen = headers.FEN || new Chess().fen();
-      parseSequence(root, initialFen);
+      parseSequence(root, initialFen, 0);
 
       if (root.children.length === 0) {
         throw new Error('No valid chess moves were found in that PGN.');
       }
+
+      const leafNodes = annotateTree(root);
 
       const detectedName =
         headers.Opening ||
@@ -754,11 +903,11 @@
           ? `${headers.White} vs ${headers.Black}`
           : '');
 
-      return { root, headers, detectedName };
+      return { root, leafNodes, headers, detectedName };
     }
 
     // =========================================================================
-    // 3. STORAGE & LIBRARY MANAGEMENT
+    // 3. STORAGE, PROGRESS & SKIP MANAGEMENT
     // =========================================================================
     function loadCustomOpenings() {
       try {
@@ -775,6 +924,88 @@
       } catch {
         // Ignore storage quota / private mode errors
       }
+    }
+
+    function loadProgressStore() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgressStore(store) {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function getBucketKey(openingId, side) {
+      return `${openingId}::${side}`;
+    }
+
+    function getProgressBucket(openingId, side) {
+      const store = loadProgressStore();
+      const key = getBucketKey(openingId, side);
+      const bucket = store[key] || {};
+      return {
+        completedLeafIds: Array.isArray(bucket.completedLeafIds) ? bucket.completedLeafIds : [],
+        skippedLeafIds: Array.isArray(bucket.skippedLeafIds) ? bucket.skippedLeafIds : []
+      };
+    }
+
+    function markLeafCompleted(openingId, side, leafId) {
+      if (!leafId) return;
+      const store = loadProgressStore();
+      const key = getBucketKey(openingId, side);
+      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
+      const completed = new Set(bucket.completedLeafIds || []);
+      completed.add(leafId);
+      store[key] = {
+        completedLeafIds: Array.from(completed),
+        skippedLeafIds: Array.from(new Set(bucket.skippedLeafIds || []))
+      };
+      saveProgressStore(store);
+    }
+
+    function toggleSkipLeafIds(openingId, side, targetLeafIds) {
+      const store = loadProgressStore();
+      const key = getBucketKey(openingId, side);
+      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
+      const skipped = new Set(bucket.skippedLeafIds || []);
+      const allAlreadySkipped = targetLeafIds.length > 0 && targetLeafIds.every((id) => skipped.has(id));
+
+      for (const id of targetLeafIds) {
+        if (allAlreadySkipped) {
+          skipped.delete(id);
+        } else {
+          skipped.add(id);
+        }
+      }
+
+      store[key] = {
+        completedLeafIds: Array.from(new Set(bucket.completedLeafIds || [])),
+        skippedLeafIds: Array.from(skipped)
+      };
+      saveProgressStore(store);
+    }
+
+    function unskipLeafIds(openingId, side, targetLeafIds) {
+      const store = loadProgressStore();
+      const key = getBucketKey(openingId, side);
+      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
+      const skipped = new Set(bucket.skippedLeafIds || []);
+      for (const id of targetLeafIds) {
+        skipped.delete(id);
+      }
+      store[key] = {
+        completedLeafIds: Array.from(new Set(bucket.completedLeafIds || [])),
+        skippedLeafIds: Array.from(skipped)
+      };
+      saveProgressStore(store);
     }
 
     function getAllOpenings() {
@@ -806,6 +1037,18 @@
     const activeOpeningNameEl = document.getElementById('active-opening-name');
     const playWhiteBtn = document.getElementById('play-white-btn');
     const playBlackBtn = document.getElementById('play-black-btn');
+
+    const branchPickerCardEl = document.getElementById('branch-picker-card');
+    const pickerTitleEl = document.getElementById('picker-title');
+    const pickerSubtitleEl = document.getElementById('picker-subtitle');
+    const pickerProgressTextEl = document.getElementById('picker-progress-text');
+    const pickerBackBtn = document.getElementById('picker-back-btn');
+    const unskipAllBtn = document.getElementById('unskip-all-btn');
+    const practiceAllBtn = document.getElementById('practice-all-btn');
+    const pickerEmptyMsgEl = document.getElementById('picker-empty-msg');
+    const branchListEl = document.getElementById('branch-list');
+
+    const boardSectionEl = document.getElementById('board-section');
     const statusCardEl = document.getElementById('status-card');
     const statusTitleEl = document.getElementById('status-title');
     const statusDetailEl = document.getElementById('status-detail');
@@ -814,20 +1057,30 @@
     const boardControlsEl = document.getElementById('board-controls');
 
     const summaryCardEl = document.getElementById('summary-card');
+    const summaryHeadingEl = document.getElementById('summary-heading');
     const statTotalEl = document.getElementById('stat-total');
     const statAccuracyEl = document.getElementById('stat-accuracy');
     const statHelpedEl = document.getElementById('stat-helped');
     const summaryReviewSectionEl = document.getElementById('summary-review-section');
     const summaryReviewListEl = document.getElementById('summary-review-list');
+    const nextUncompletedBtn = document.getElementById('next-uncompleted-btn');
+    const nextQueuedBtn = document.getElementById('next-queued-btn');
+    const chooseBranchBtn = document.getElementById('choose-branch-btn');
 
     const game = new Chess();
     let ground = null;
+    let activeOpening = null;
     let activeTree = null;
     let userColor = 'white';
     let orientation = 'white';
     let currentNode = null;
     let isLocked = false;
     let pendingTimeout = null;
+
+    let pickerStack = [];
+    let currentPickerNode = null;
+    let activeLeafTarget = null;
+    let practiceQueue = [];
 
     let turnHadMistakeOrHelp = false;
     let totalUserMoves = 0;
@@ -894,12 +1147,28 @@
           .replace(/\s+/g, ' ')
           .trim();
 
+        let doneBadgeHtml = '';
+        try {
+          const parsed = parsePgnToTree(op.pgn);
+          const bucket = getProgressBucket(op.id, op.defaultSide);
+          const completedSet = new Set(bucket.completedLeafIds);
+          const doneCount = parsed.leafNodes.filter((l) => completedSet.has(l.leafId)).length;
+          const totalCount = parsed.leafNodes.length;
+          const isAllDone = totalCount > 0 && doneCount === totalCount;
+          doneBadgeHtml = `<span class="badge ${isAllDone ? 'done' : ''}">${doneCount}/${totalCount} done</span>`;
+        } catch {
+          doneBadgeHtml = '';
+        }
+
         card.innerHTML = `
           <div class="opening-item-top">
             <div class="opening-item-title">${escapeHtml(op.name)}</div>
-            <span class="badge ${op.isCustom ? 'custom' : ''}">
-              ${op.isCustom ? 'Imported' : 'Built-in'} · ${op.defaultSide === 'black' ? 'Black' : 'White'}
-            </span>
+            <div class="badge-group">
+              ${doneBadgeHtml}
+              <span class="badge ${op.isCustom ? 'custom' : ''}">
+                ${op.isCustom ? 'Imported' : 'Built-in'} · ${op.defaultSide === 'black' ? 'Black' : 'White'}
+              </span>
+            </div>
           </div>
           <div class="opening-preview">${escapeHtml(cleanPreview)}</div>
         `;
@@ -949,15 +1218,14 @@
         throw new Error('Please paste PGN text from Chess.com first.');
       }
 
-      const parsed = parsePgnToTree(rawPgn);
+      parsePgnToTree(rawPgn);
       const name =
         importNameInput.value.trim() ||
-        parsed.detectedName ||
         `Custom Opening (${new Date().toLocaleDateString()})`;
       const defaultSide = importSideSelect.value === 'black' ? 'black' : 'white';
       const id = 'custom-' + Date.now();
 
-      return { id, name, defaultSide, pgn: rawPgn, parsed };
+      return { id, name, defaultSide, pgn: rawPgn };
     }
 
     saveImportBtn.addEventListener('click', () => {
@@ -1005,8 +1273,169 @@
     });
 
     // =========================================================================
-    // 6. PRACTICE DRILL & BRANCH SUMMARY LOGIC
+    // 6. BRANCH PICKER, SKIPPING & "PRACTICE ALL" FLOW
     // =========================================================================
+    function getBranchDisplayTitle(node) {
+      const moveText = formatMovePly(node.ply, node.san);
+      if (node.hint) {
+        const shortComment = node.hint.length > 48 ? node.hint.slice(0, 45) + '...' : node.hint;
+        return `${moveText} — ${shortComment}`;
+      }
+      return moveText;
+    }
+
+    function getUnskippedLeavesUnder(node) {
+      const bucket = getProgressBucket(activeOpening.id, userColor);
+      const skippedSet = new Set(bucket.skippedLeafIds);
+      return node.leafNodes.filter((leaf) => !skippedSet.has(leaf.leafId));
+    }
+
+    function openBranchPicker(node, pushCurrentToStack = false) {
+      if (pendingTimeout) clearTimeout(pendingTimeout);
+      if (pushCurrentToStack && currentPickerNode) {
+        pickerStack.push(currentPickerNode);
+      }
+      currentPickerNode = node;
+
+      boardSectionEl.classList.add('hidden');
+      branchPickerCardEl.classList.remove('hidden');
+
+      pickerBackBtn.textContent = pickerStack.length > 0 ? '← Up' : '← Home';
+
+      const bucket = getProgressBucket(activeOpening.id, userColor);
+      const completedSet = new Set(bucket.completedLeafIds);
+      const skippedSet = new Set(bucket.skippedLeafIds);
+
+      const totalLeaves = node.leafNodes.length;
+      const doneLeaves = node.leafNodes.filter((l) => completedSet.has(l.leafId)).length;
+      const unskippedLeaves = getUnskippedLeavesUnder(node);
+      const hasAnySkippedUnderHere = node.leafIds.some((id) => skippedSet.has(id));
+
+      pickerTitleEl.textContent =
+        node === activeTree.root
+          ? `${activeOpening.name}`
+          : `Branches under ${formatMovePly(node.ply, node.san)}`;
+
+      pickerSubtitleEl.textContent =
+        node === activeTree.root
+          ? 'Choose a branch to explore or tap "Practice All" to drill unskipped lines.'
+          : 'Pick a sub-branch to go deeper, or tap "Practice All" for this section.';
+
+      pickerProgressTextEl.textContent = `${doneLeaves} / ${totalLeaves} lines completed`;
+      unskipAllBtn.classList.toggle('hidden', !hasAnySkippedUnderHere);
+      practiceAllBtn.disabled = unskippedLeaves.length === 0;
+      practiceAllBtn.textContent =
+        unskippedLeaves.length > 0 ? `Practice All (${unskippedLeaves.length})` : 'Practice All (0)';
+
+      pickerEmptyMsgEl.classList.toggle('hidden', unskippedLeaves.length > 0);
+      branchListEl.innerHTML = '';
+
+      for (const child of node.children) {
+        const childLeaves = child.leafNodes;
+        const childDone = childLeaves.filter((l) => completedSet.has(l.leafId)).length;
+        const childSkippedCount = childLeaves.filter((l) => skippedSet.has(l.leafId)).length;
+        const isFullySkipped = childLeaves.length > 0 && childSkippedCount === childLeaves.length;
+
+        const row = document.createElement('div');
+        row.className = 'branch-row' + (isFullySkipped ? ' skipped' : '');
+
+        const top = document.createElement('div');
+        top.className = 'branch-row-top';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'branch-label';
+        titleEl.textContent = getBranchDisplayTitle(child);
+
+        const badgeWrap = document.createElement('div');
+        badgeWrap.className = 'badge-group';
+
+        if (isFullySkipped) {
+          badgeWrap.innerHTML += `<span class="badge">Skipped</span>`;
+        } else if (childSkippedCount > 0) {
+          badgeWrap.innerHTML += `<span class="badge">${childSkippedCount} skipped</span>`;
+        }
+
+        const isAllChildDone = childLeaves.length > 0 && childDone === childLeaves.length;
+        badgeWrap.innerHTML += `<span class="badge ${isAllChildDone ? 'done' : ''}">${childDone}/${childLeaves.length} done</span>`;
+
+        top.appendChild(titleEl);
+        top.appendChild(badgeWrap);
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'branch-meta';
+        metaEl.textContent =
+          child.children.length === 0
+            ? `End line: ${child.shortLine}`
+            : `Has ${child.children.length} sub-branch${child.children.length > 1 ? 'es' : ''} (${childLeaves.length} end line${childLeaves.length > 1 ? 's' : ''})`;
+
+        const actions = document.createElement('div');
+        actions.className = 'opening-actions';
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.className = 'small primary';
+        selectBtn.disabled = isFullySkipped;
+        selectBtn.textContent = child.children.length === 0 ? 'Drill Line' : 'Select Branch';
+        selectBtn.addEventListener('click', () => {
+          if (child.children.length === 0) {
+            practiceQueue = [];
+            startDrillForLeaf(child);
+          } else {
+            openBranchPicker(child, true);
+          }
+        });
+
+        const skipBtn = document.createElement('button');
+        skipBtn.type = 'button';
+        skipBtn.className = 'small';
+        skipBtn.textContent = isFullySkipped ? 'Unskip' : 'Skip';
+        skipBtn.addEventListener('click', () => {
+          toggleSkipLeafIds(activeOpening.id, userColor, child.leafIds);
+          openBranchPicker(currentPickerNode, false);
+        });
+
+        actions.appendChild(selectBtn);
+        actions.appendChild(skipBtn);
+
+        row.appendChild(top);
+        row.appendChild(metaEl);
+        row.appendChild(actions);
+        branchListEl.appendChild(row);
+      }
+    }
+
+    pickerBackBtn.addEventListener('click', () => {
+      if (pickerStack.length > 0) {
+        const prevNode = pickerStack.pop();
+        openBranchPicker(prevNode, false);
+      } else {
+        showHome();
+      }
+    });
+
+    unskipAllBtn.addEventListener('click', () => {
+      if (!currentPickerNode) return;
+      unskipLeafIds(activeOpening.id, userColor, currentPickerNode.leafIds);
+      openBranchPicker(currentPickerNode, false);
+    });
+
+    practiceAllBtn.addEventListener('click', () => {
+      if (!currentPickerNode) return;
+      const leaves = getUnskippedLeavesUnder(currentPickerNode);
+      if (leaves.length === 0) return;
+
+      const bucket = getProgressBucket(activeOpening.id, userColor);
+      const completedSet = new Set(bucket.completedLeafIds);
+      const ordered = [
+        ...leaves.filter((l) => !completedSet.has(l.leafId)),
+        ...leaves.filter((l) => completedSet.has(l.leafId))
+      ];
+
+      const [firstLeaf, ...restLeaves] = ordered;
+      practiceQueue = restLeaves;
+      startDrillForLeaf(firstLeaf);
+    });
+
     function launchOpening(openingObj) {
       try {
         activeTree = parsePgnToTree(openingObj.pgn);
@@ -1015,6 +1444,7 @@
         return;
       }
 
+      activeOpening = openingObj;
       userColor = openingObj.defaultSide === 'black' ? 'black' : 'white';
       activeOpeningNameEl.textContent = openingObj.name;
 
@@ -1025,10 +1455,19 @@
       practiceView.classList.remove('hidden');
 
       ensureBoardInitialized();
-      ground.redrawAll();
-      startDrill();
+      pickerStack = [];
+      practiceQueue = [];
+
+      if (activeTree.root.children.length > 1) {
+        openBranchPicker(activeTree.root, false);
+      } else {
+        startDrillForLeaf(null);
+      }
     }
 
+    // =========================================================================
+    // 7. PRACTICE DRILL & BRANCH SUMMARY LOGIC
+    // =========================================================================
     function setStatus(tone, title, detail, actions = []) {
       statusCardEl.className = 'status-card' + (tone ? ` ${tone}` : '');
       statusTitleEl.textContent = title;
@@ -1113,13 +1552,33 @@
       return [{ orig: m.from, dest: m.to, brush: 'green' }];
     }
 
+    function findNextUncompletedLeaf() {
+      const bucket = getProgressBucket(activeOpening.id, userColor);
+      const completedSet = new Set(bucket.completedLeafIds);
+      const skippedSet = new Set(bucket.skippedLeafIds);
+      return (
+        activeTree.leafNodes.find(
+          (leaf) => !completedSet.has(leaf.leafId) && !skippedSet.has(leaf.leafId)
+        ) || null
+      );
+    }
+
     function showBranchSummary() {
       isLocked = true;
       syncBoard(ground.state.lastMove);
 
+      if (currentNode && currentNode.leafId) {
+        markLeafCompleted(activeOpening.id, userColor, currentNode.leafId);
+      }
+
       statusCardEl.classList.add('hidden');
       boardControlsEl.classList.add('hidden');
       summaryCardEl.classList.remove('hidden');
+
+      summaryHeadingEl.textContent =
+        practiceQueue.length > 0
+          ? `Branch Complete (${practiceQueue.length} left in queue)`
+          : 'Branch Summary';
 
       const accuracy =
         totalUserMoves > 0 ? Math.round((firstTryCorrectMoves / totalUserMoves) * 100) : 100;
@@ -1140,6 +1599,16 @@
           summaryReviewListEl.appendChild(li);
         }
       }
+
+      nextQueuedBtn.classList.toggle('hidden', practiceQueue.length === 0);
+
+      const nextUncompleted = findNextUncompletedLeaf();
+      const showNextUncompleted =
+        practiceQueue.length === 0 &&
+        nextUncompleted &&
+        (!currentNode || nextUncompleted.leafId !== currentNode.leafId);
+      nextUncompletedBtn.classList.toggle('hidden', !showNextUncompleted);
+      nextUncompletedBtn.dataset.leafId = nextUncompleted ? nextUncompleted.leafId : '';
     }
 
     function recordTurnIssue(reason) {
@@ -1200,6 +1669,14 @@
       if (choices.length === 1) {
         playOpponentMove(choices[0]);
       } else {
+        if (activeLeafTarget && activeLeafTarget.leafIds) {
+          const matchingLeafChild = choices.find((c) => c.leafIds.includes(activeLeafTarget.leafId));
+          if (matchingLeafChild) {
+            playOpponentMove(matchingLeafChild);
+            return;
+          }
+        }
+
         isLocked = true;
         syncBoard(ground.state.lastMove);
         setStatus(
@@ -1307,8 +1784,14 @@
       }
     }
 
-    function startDrill() {
+    function startDrillForLeaf(leafNode = null) {
       if (pendingTimeout) clearTimeout(pendingTimeout);
+      activeLeafTarget = leafNode;
+
+      branchPickerCardEl.classList.add('hidden');
+      boardSectionEl.classList.remove('hidden');
+      ground.redrawAll();
+
       const startFen = activeTree.headers.FEN;
       if (startFen) {
         game.load(startFen);
@@ -1333,7 +1816,8 @@
 
       const sideToMove = game.turn() === 'w' ? 'white' : 'black';
       if (sideToMove === userColor) {
-        promptUserTurn(`You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`);
+        const lineNote = leafNode ? `Drilling: ${leafNode.shortLine}` : `You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`;
+        promptUserTurn(lineNote);
       } else {
         advanceAfterUserTurn();
       }
@@ -1343,18 +1827,49 @@
       userColor = 'white';
       playWhiteBtn.classList.add('active');
       playBlackBtn.classList.remove('active');
-      startDrill();
+      pickerStack = [];
+      practiceQueue = [];
+      if (activeTree.root.children.length > 1) {
+        openBranchPicker(activeTree.root, false);
+      } else {
+        startDrillForLeaf(null);
+      }
     });
 
     playBlackBtn.addEventListener('click', () => {
       userColor = 'black';
       playBlackBtn.classList.add('active');
       playWhiteBtn.classList.remove('active');
-      startDrill();
+      pickerStack = [];
+      practiceQueue = [];
+      if (activeTree.root.children.length > 1) {
+        openBranchPicker(activeTree.root, false);
+      } else {
+        startDrillForLeaf(null);
+      }
     });
 
-    document.getElementById('reset-btn').addEventListener('click', startDrill);
-    document.getElementById('retry-branch-btn').addEventListener('click', startDrill);
+    nextQueuedBtn.addEventListener('click', () => {
+      const nextLeaf = practiceQueue.shift();
+      if (nextLeaf) {
+        startDrillForLeaf(nextLeaf);
+      }
+    });
+
+    nextUncompletedBtn.addEventListener('click', () => {
+      const targetId = nextUncompletedBtn.dataset.leafId;
+      const targetLeaf = activeTree.leafNodes.find((l) => l.leafId === targetId) || null;
+      startDrillForLeaf(targetLeaf);
+    });
+
+    chooseBranchBtn.addEventListener('click', () => {
+      pickerStack = [];
+      practiceQueue = [];
+      openBranchPicker(activeTree.root, false);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => startDrillForLeaf(activeLeafTarget));
+    document.getElementById('retry-branch-btn').addEventListener('click', () => startDrillForLeaf(activeLeafTarget));
     document.getElementById('back-home-btn').addEventListener('click', showHome);
     document.getElementById('summary-home-btn').addEventListener('click', showHome);
 
