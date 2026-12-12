@@ -485,12 +485,18 @@
       transform: translateY(1px);
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     button.primary {
       background-color: var(--accent);
       border-color: var(--accent);
     }
 
-    button.primary:hover {
+    button.primary:hover:not(:disabled) {
       background-color: var(--accent-hover);
     }
 
@@ -563,7 +569,7 @@
       </div>
 
       <div id="opening-list" class="opening-list"></div>
-      <div class="last-updated">Updated Dec 12, 2026, 5:23 PM EST</div>
+      <div class="last-updated">Updated Dec 12, 2026, 5:30 PM EST</div>
     </section>
 
     <!-- PRACTICE VIEW -->
@@ -582,7 +588,7 @@
         </div>
       </div>
 
-      <!-- Branch Picker Card (shown when picking a branch or deciding whether to practice all) -->
+      <!-- Branch Picker Card -->
       <section id="branch-picker-card" class="card hidden" style="width: 100%;">
         <div class="picker-header">
           <h2 id="picker-title">Choose a Branch</h2>
@@ -793,13 +799,14 @@
       const leafNodes = [];
 
       function walk(node, pathNodes) {
+        node.prefixLine = pathNodes
+          .map((n, idx) => formatMovePly(idx, n.san))
+          .join(' ');
+
         if (node.children.length === 0) {
           const leafId = pathNodes.map((n) => n.san).join('_') || 'root';
-          const shortLine = pathNodes
-            .map((n, idx) => formatMovePly(idx, n.san))
-            .join(' ');
           node.leafId = leafId;
-          node.shortLine = shortLine;
+          node.shortLine = node.prefixLine;
           leafNodes.push(node);
           return [node];
         }
@@ -1275,10 +1282,18 @@
     // =========================================================================
     // 6. BRANCH PICKER, SKIPPING & "PRACTICE ALL" FLOW
     // =========================================================================
+    function advancePastSingleMoveTrunk(node) {
+      let cursor = node;
+      while (cursor.children.length === 1) {
+        cursor = cursor.children[0];
+      }
+      return cursor;
+    }
+
     function getBranchDisplayTitle(node) {
       const moveText = formatMovePly(node.ply, node.san);
       if (node.hint) {
-        const shortComment = node.hint.length > 48 ? node.hint.slice(0, 45) + '...' : node.hint;
+        const shortComment = node.hint.length > 52 ? node.hint.slice(0, 49) + '...' : node.hint;
         return `${moveText} — ${shortComment}`;
       }
       return moveText;
@@ -1290,8 +1305,16 @@
       return node.leafNodes.filter((leaf) => !skippedSet.has(leaf.leafId));
     }
 
-    function openBranchPicker(node, pushCurrentToStack = false) {
+    function openBranchPicker(rawNode, pushCurrentToStack = false) {
       if (pendingTimeout) clearTimeout(pendingTimeout);
+      const node = advancePastSingleMoveTrunk(rawNode);
+
+      if (node.children.length === 0) {
+        practiceQueue = [];
+        startDrillForLeaf(node);
+        return;
+      }
+
       if (pushCurrentToStack && currentPickerNode) {
         pickerStack.push(currentPickerNode);
       }
@@ -1312,14 +1335,12 @@
       const hasAnySkippedUnderHere = node.leafIds.some((id) => skippedSet.has(id));
 
       pickerTitleEl.textContent =
-        node === activeTree.root
-          ? `${activeOpening.name}`
-          : `Branches under ${formatMovePly(node.ply, node.san)}`;
+        node.prefixLine
+          ? `Branches after ${node.prefixLine}`
+          : `${activeOpening.name}`;
 
       pickerSubtitleEl.textContent =
-        node === activeTree.root
-          ? 'Choose a branch to explore or tap "Practice All" to drill unskipped lines.'
-          : 'Pick a sub-branch to go deeper, or tap "Practice All" for this section.';
+        'Pick a branch to explore, skip lines you don’t want, or tap "Practice All".';
 
       pickerProgressTextEl.textContent = `${doneLeaves} / ${totalLeaves} lines completed`;
       unskipAllBtn.classList.toggle('hidden', !hasAnySkippedUnderHere);
@@ -1331,6 +1352,7 @@
       branchListEl.innerHTML = '';
 
       for (const child of node.children) {
+        const nextSplit = advancePastSingleMoveTrunk(child);
         const childLeaves = child.leafNodes;
         const childDone = childLeaves.filter((l) => completedSet.has(l.leafId)).length;
         const childSkippedCount = childLeaves.filter((l) => skippedSet.has(l.leafId)).length;
@@ -1364,9 +1386,9 @@
         const metaEl = document.createElement('div');
         metaEl.className = 'branch-meta';
         metaEl.textContent =
-          child.children.length === 0
-            ? `End line: ${child.shortLine}`
-            : `Has ${child.children.length} sub-branch${child.children.length > 1 ? 'es' : ''} (${childLeaves.length} end line${childLeaves.length > 1 ? 's' : ''})`;
+          nextSplit.children.length === 0
+            ? `End line: ${nextSplit.shortLine}`
+            : `Continues to ${nextSplit.children.length} sub-branches (${childLeaves.length} end lines)`;
 
         const actions = document.createElement('div');
         actions.className = 'opening-actions';
@@ -1375,13 +1397,13 @@
         selectBtn.type = 'button';
         selectBtn.className = 'small primary';
         selectBtn.disabled = isFullySkipped;
-        selectBtn.textContent = child.children.length === 0 ? 'Drill Line' : 'Select Branch';
+        selectBtn.textContent = nextSplit.children.length === 0 ? 'Drill Line' : 'Select Branch';
         selectBtn.addEventListener('click', () => {
-          if (child.children.length === 0) {
+          if (nextSplit.children.length === 0) {
             practiceQueue = [];
-            startDrillForLeaf(child);
+            startDrillForLeaf(nextSplit);
           } else {
-            openBranchPicker(child, true);
+            openBranchPicker(nextSplit, true);
           }
         });
 
@@ -1436,6 +1458,16 @@
       startDrillForLeaf(firstLeaf);
     });
 
+    function enterOpeningMode() {
+      pickerStack = [];
+      practiceQueue = [];
+      if (activeTree.leafNodes.length > 1) {
+        openBranchPicker(activeTree.root, false);
+      } else {
+        startDrillForLeaf(activeTree.leafNodes[0] || null);
+      }
+    }
+
     function launchOpening(openingObj) {
       try {
         activeTree = parsePgnToTree(openingObj.pgn);
@@ -1455,14 +1487,7 @@
       practiceView.classList.remove('hidden');
 
       ensureBoardInitialized();
-      pickerStack = [];
-      practiceQueue = [];
-
-      if (activeTree.root.children.length > 1) {
-        openBranchPicker(activeTree.root, false);
-      } else {
-        startDrillForLeaf(null);
-      }
+      enterOpeningMode();
     }
 
     // =========================================================================
@@ -1609,6 +1634,8 @@
         (!currentNode || nextUncompleted.leafId !== currentNode.leafId);
       nextUncompletedBtn.classList.toggle('hidden', !showNextUncompleted);
       nextUncompletedBtn.dataset.leafId = nextUncompleted ? nextUncompleted.leafId : '';
+
+      chooseBranchBtn.classList.toggle('hidden', activeTree.leafNodes.length <= 1);
     }
 
     function recordTurnIssue(reason) {
@@ -1669,7 +1696,7 @@
       if (choices.length === 1) {
         playOpponentMove(choices[0]);
       } else {
-        if (activeLeafTarget && activeLeafTarget.leafIds) {
+        if (activeLeafTarget && activeLeafTarget.leafId) {
           const matchingLeafChild = choices.find((c) => c.leafIds.includes(activeLeafTarget.leafId));
           if (matchingLeafChild) {
             playOpponentMove(matchingLeafChild);
@@ -1816,7 +1843,9 @@
 
       const sideToMove = game.turn() === 'w' ? 'white' : 'black';
       if (sideToMove === userColor) {
-        const lineNote = leafNode ? `Drilling: ${leafNode.shortLine}` : `You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`;
+        const lineNote = leafNode
+          ? `Target line: ${leafNode.shortLine}`
+          : `You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`;
         promptUserTurn(lineNote);
       } else {
         advanceAfterUserTurn();
@@ -1827,26 +1856,14 @@
       userColor = 'white';
       playWhiteBtn.classList.add('active');
       playBlackBtn.classList.remove('active');
-      pickerStack = [];
-      practiceQueue = [];
-      if (activeTree.root.children.length > 1) {
-        openBranchPicker(activeTree.root, false);
-      } else {
-        startDrillForLeaf(null);
-      }
+      enterOpeningMode();
     });
 
     playBlackBtn.addEventListener('click', () => {
       userColor = 'black';
       playBlackBtn.classList.add('active');
       playWhiteBtn.classList.remove('active');
-      pickerStack = [];
-      practiceQueue = [];
-      if (activeTree.root.children.length > 1) {
-        openBranchPicker(activeTree.root, false);
-      } else {
-        startDrillForLeaf(null);
-      }
+      enterOpeningMode();
     });
 
     nextQueuedBtn.addEventListener('click', () => {
@@ -1863,9 +1880,7 @@
     });
 
     chooseBranchBtn.addEventListener('click', () => {
-      pickerStack = [];
-      practiceQueue = [];
-      openBranchPicker(activeTree.root, false);
+      enterOpeningMode();
     });
 
     document.getElementById('reset-btn').addEventListener('click', () => startDrillForLeaf(activeLeafTarget));
