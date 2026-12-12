@@ -43,27 +43,179 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 0.65rem 0.9rem;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem;
     }
 
-    .header {
-      width: min(92vw, 62dvh, 480px);
+    .container {
+      width: min(94vw, 540px);
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.75rem;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+      font-size: clamp(1.2rem, 4.2vw, 1.5rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       text-align: center;
     }
 
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    /* Home Screen */
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .opening-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .opening-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .opening-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .opening-item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.custom {
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .opening-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .opening-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* PGN Importer Form */
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .code-export {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #d4d4d8;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    /* Practice Screen */
+    .practice-wrap {
+      width: min(92vw, 500px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .top-nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .opening-bar {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -72,7 +224,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.45rem 0.65rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .opening-name {
@@ -101,7 +253,7 @@
     }
 
     .board-frame {
-      width: min(92vw, 60dvh, 480px);
+      width: min(92vw, 56dvh, 460px);
       aspect-ratio: 1 / 1;
       border-radius: 6px;
       overflow: hidden;
@@ -130,7 +282,7 @@
     cg-board piece.king.black { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="%23000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="%23222" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="%23222"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>'); }
 
     .status-card {
-      width: min(92vw, 62dvh, 480px);
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -179,7 +331,7 @@
     }
 
     .moves-played {
-      width: min(92vw, 62dvh, 480px);
+      width: 100%;
       font-size: 0.8rem;
       color: var(--muted);
       white-space: nowrap;
@@ -191,14 +343,51 @@
       display: flex;
       gap: 0.65rem;
       justify-content: center;
-      width: min(92vw, 62dvh, 480px);
+      width: 100%;
+    }
+
+    /* Summary Card */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.4rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .review-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      color: var(--text);
     }
 
     button {
       flex: 1 1 auto;
       min-height: 40px;
       padding: 0.5rem 0.85rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
       background-color: var(--surface);
@@ -225,171 +414,572 @@
       background-color: var(--accent-hover);
     }
 
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
     button.small {
       flex: 0 1 auto;
       min-height: 34px;
       padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .error-msg {
+      color: #fca5a5;
       font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <div class="header">
-      <h1>Chess Openings Practice</h1>
+    <!-- HOME VIEW -->
+    <section id="home-view" class="container">
+      <div class="home-header">
+        <h1>Chess Openings Practice</h1>
+        <button id="toggle-import-btn" type="button" class="small primary">+ Import Chess.com PGN</button>
+      </div>
+
+      <!-- Collapsible Chess.com PGN Importer -->
+      <div id="import-panel" class="card hidden">
+        <h2>Import Opening from Chess.com PGN</h2>
+        <p class="opening-preview">
+          Paste PGN text from Chess.com Analysis (including variations in parentheses <code>(...)</code> and <code>{comments}</code> for hints).
+        </p>
+        <label>
+          Opening Name (optional — auto-detected from PGN headers if blank)
+          <input id="import-name" type="text" placeholder="e.g., Caro-Kann: Two Knights Attack" />
+        </label>
+        <label>
+          Default Side to Practice
+          <select id="import-side">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+          </select>
+        </label>
+        <label>
+          Chess.com PGN Text
+          <textarea id="import-pgn" placeholder="1. e4 c6 2. Nf3 d5 (2... g6 3. d4) 3. Nc3 {Develop knight} dxe4"></textarea>
+        </label>
+        <div id="import-error" class="error-msg hidden"></div>
+        <div class="opening-actions">
+          <button id="save-import-btn" type="button" class="primary">Save &amp; Practice</button>
+          <button id="generate-snippet-btn" type="button">Copy Repo Snippet</button>
+          <button id="cancel-import-btn" type="button" class="small">Close</button>
+        </div>
+        <div id="snippet-box" class="hidden">
+          <p class="opening-preview" style="margin-bottom: 0.35rem;">
+            Send this snippet (or the raw PGN) to add it permanently to <code>DEFAULT_OPENINGS</code> in GitHub:
+          </p>
+          <div id="snippet-output" class="code-export"></div>
+        </div>
+      </div>
+
+      <div id="opening-list" class="opening-list"></div>
+    </section>
+
+    <!-- PRACTICE VIEW -->
+    <section id="practice-view" class="practice-wrap hidden">
+      <div class="top-nav">
+        <button id="back-home-btn" type="button" class="small">← Home</button>
+        <h1>Chess Openings Practice</h1>
+        <span style="width: 64px;"></span>
+      </div>
+
       <div class="opening-bar">
-        <span class="opening-name">Queen's Gambit Declined: Modern, Knight Defense</span>
+        <span id="active-opening-name" class="opening-name">Opening</span>
         <div class="side-toggle" role="group" aria-label="Choose your color">
           <button id="play-white-btn" type="button" class="side-btn active">White</button>
           <button id="play-black-btn" type="button" class="side-btn">Black</button>
         </div>
       </div>
-    </div>
 
-    <div class="board-frame">
-      <div id="board"></div>
-    </div>
+      <div class="board-frame">
+        <div id="board"></div>
+      </div>
 
-    <div id="moves-played" class="moves-played">Line: Start</div>
+      <div id="moves-played" class="moves-played">Line: Start</div>
 
-    <section id="status-card" class="status-card" aria-live="polite">
-      <div id="status-title" class="status-title">Your turn</div>
-      <div id="status-detail" class="status-detail">Play the first move of the opening.</div>
-      <div id="action-row" class="action-row"></div>
+      <section id="status-card" class="status-card" aria-live="polite">
+        <div id="status-title" class="status-title">Your turn</div>
+        <div id="status-detail" class="status-detail">Play the first move of the opening.</div>
+        <div id="action-row" class="action-row"></div>
+      </section>
+
+      <!-- End-of-Branch Summary Card -->
+      <section id="summary-card" class="card hidden" style="width: 100%;">
+        <h2>Branch Summary</h2>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div id="stat-total" class="stat-value">0</div>
+            <div class="stat-label">Your Moves</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-accuracy" class="stat-value">100%</div>
+            <div class="stat-label">First-Try Accuracy</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-helped" class="stat-value">0</div>
+            <div class="stat-label">Missed / Hints</div>
+          </div>
+        </div>
+        <div id="summary-review-section">
+          <p class="opening-preview" style="margin-bottom: 0.35rem; font-weight: 600; color: var(--text);">
+            Moves to Review:
+          </p>
+          <ul id="summary-review-list" class="review-list"></ul>
+        </div>
+        <div class="opening-actions">
+          <button id="retry-branch-btn" type="button" class="primary">Retry Branch</button>
+          <button id="summary-home-btn" type="button">Back to Home</button>
+        </div>
+      </section>
+
+      <div id="board-controls" class="controls">
+        <button id="reset-btn" type="button" class="primary">Restart Line</button>
+        <button id="flip-btn" type="button">Flip Board</button>
+      </div>
     </section>
-
-    <div class="controls">
-      <button id="reset-btn" type="button" class="primary">Restart Line</button>
-      <button id="flip-btn" type="button">Flip Board</button>
-    </div>
   </main>
 
   <script type="module">
     import { Chessground } from 'https://cdn.jsdelivr.net/npm/chessground@9.2.1/dist/chessground.min.js';
     import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
 
-    // Branching opening tree for Queen's Gambit Declined: Modern, Knight Defense
-    // Main line: 1.d4 Nf6 2.c4 e6 3.Nf3 d5 4.Nc3 c6 5.Bg5 Nbd7 6.e3
-    // Plus sample branch options so multi-branch play can be tested immediately
-    const OPENING = {
-      name: "Queen's Gambit Declined: Modern, Knight Defense",
-      root: {
-        children: [
-          {
-            san: 'd4',
-            hint: 'Claim the center with the queen pawn.',
-            children: [
-              {
-                san: 'Nf6',
-                hint: 'Develop the kingside knight to control e4 and d5.',
-                children: [
-                  {
-                    san: 'c4',
-                    hint: 'Expand on the queenside to challenge d5.',
-                    children: [
-                      {
-                        san: 'e6',
-                        label: 'Main line (2...e6)',
-                        hint: 'Solidify d5 and open a diagonal for the dark-squared bishop.',
-                        children: [
-                          {
-                            san: 'Nf3',
-                            hint: 'Develop the kingside knight toward the center.',
-                            children: [
-                              {
-                                san: 'd5',
-                                hint: 'Stake a central claim against White’s c4 pawn.',
-                                children: [
-                                  {
-                                    san: 'Nc3',
-                                    hint: 'Develop the queenside knight to put more pressure on d5.',
-                                    children: [
-                                      {
-                                        san: 'c6',
-                                        hint: 'Reinforce d5 with the c-pawn (Semi-Slav triangle structure).',
-                                        children: [
-                                          {
-                                            san: 'Bg5',
-                                            hint: 'Pin the f6 knight to the queen.',
-                                            children: [
-                                              {
-                                                san: 'Nbd7',
-                                                label: 'Knight Defense (5...Nbd7)',
-                                                hint: 'Develop the b8 knight to d7 without blocking the c6 pawn.',
-                                                children: [
-                                                  {
-                                                    san: 'e3',
-                                                    hint: 'Support d4 and open the diagonal for the light-squared bishop.',
-                                                    children: []
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                san: 'Be7',
-                                                label: 'Orthodox Sideline (5...Be7)',
-                                                hint: 'Break the pin on the f6 knight by developing the bishop.',
-                                                children: [
-                                                  {
-                                                    san: 'e3',
-                                                    hint: 'Solidify the center and prepare Bd3.',
-                                                    children: []
-                                                  }
-                                                ]
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        san: 'c6',
-                        label: 'Slav Defense Branch (2...c6)',
-                        hint: 'Support d5 immediately with the c-pawn.',
-                        children: [
-                          {
-                            san: 'Nf3',
-                            hint: 'Develop the kingside knight naturally.',
-                            children: [
-                              {
-                                san: 'd5',
-                                hint: 'Strike in the center now that c6 supports it.',
-                                children: []
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+    // =========================================================================
+    // 1. PERMANENT OPENINGS LIBRARY
+    // To add a friend's Chess.com PGN permanently for everyone, paste a new
+    // object here with { id, name, defaultSide, pgn }.
+    // =========================================================================
+    const DEFAULT_OPENINGS = [
+      {
+        id: 'qgd-modern-knight',
+        name: "Queen's Gambit Declined: Modern, Knight Defense",
+        defaultSide: 'white',
+        pgn: `1. d4 {Claim the center with the queen pawn.} Nf6 {Develop the kingside knight.} 2. c4 {Expand on the queenside.} e6 (2... c6 {Slav Defense: support d5 immediately.} 3. Nf3 d5) 3. Nf3 d5 4. Nc3 c6 {Semi-Slav triangle structure.} 5. Bg5 {Pin the f6 knight.} Nbd7 (5... Be7 {Orthodox sideline: break the pin.} 6. e3) 6. e3`
+      },
+      {
+        id: 'italian-game',
+        name: 'Italian Game: Giuoco Piano & Two Knights',
+        defaultSide: 'white',
+        pgn: `1. e4 e5 2. Nf3 Nc6 3. Bc4 {Target f7 and develop rapidly.} Bc5 (3... Nf6 {Two Knights Defense: counterattack e4.} 4. d3 Be7) 4. c3 {Prepare d4 to build a strong center.} Nf6 5. d4 exd4 6. cxd4 Bb4+`
+      },
+      {
+        id: 'sicilian-open',
+        name: 'Sicilian Defense: Open Najdorf / Classical',
+        defaultSide: 'black',
+        pgn: `1. e4 c5 {Fight for d4 asymmetrically.} 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 (5... Nc6 {Classical Sicilian.} 6. Bg5 e6)`
       }
-    };
+    ];
 
-    const game = new Chess();
-    let userColor = 'white'; // 'white' or 'black'
-    let orientation = 'white';
-    let currentNode = OPENING.root;
-    let isLocked = false;
-    let pendingTimeout = null;
+    const STORAGE_KEY = 'chess_openings_custom_v1';
 
+    // =========================================================================
+    // 2. CHESS.COM PGN PARSER (Supports recursive (...) variations & {comments})
+    // =========================================================================
+    function extractHeaders(pgnText) {
+      const headers = {};
+      const headerRegex = /\[([A-Za-z0-9_]+)\s+"([^"]*)"\]/g;
+      let match;
+      while ((match = headerRegex.exec(pgnText)) !== null) {
+        headers[match[1]] = match[2];
+      }
+      return headers;
+    }
+
+    function tokenizePgnBody(pgnText) {
+      // Strip header lines
+      const body = pgnText.replace(/^\s*\[[^\]]*\]\s*$/gm, ' ');
+      const tokens = [];
+      let i = 0;
+
+      while (i < body.length) {
+        const ch = body[i];
+
+        if (/\s/.test(ch)) {
+          i++;
+          continue;
+        }
+
+        // Comment block {...}
+        if (ch === '{') {
+          const end = body.indexOf('}', i + 1);
+          if (end === -1) {
+            tokens.push({ type: 'comment', value: body.slice(i + 1).trim() });
+            break;
+          }
+          tokens.push({ type: 'comment', value: body.slice(i + 1, end).trim() });
+          i = end + 1;
+          continue;
+        }
+
+        // Semicolon line comment ;...
+        if (ch === ';') {
+          const end = body.indexOf('\n', i + 1);
+          i = end === -1 ? body.length : end + 1;
+          continue;
+        }
+
+        // Variation start / end
+        if (ch === '(') {
+          tokens.push({ type: 'lparen' });
+          i++;
+          continue;
+        }
+        if (ch === ')') {
+          tokens.push({ type: 'rparen' });
+          i++;
+          continue;
+        }
+
+        // NAGs like $1, $2
+        if (ch === '$') {
+          i++;
+          while (i < body.length && /\d/.test(body[i])) i++;
+          continue;
+        }
+
+        // Read word token
+        let start = i;
+        while (i < body.length && !/[\s{}()]/.test(body[i])) {
+          i++;
+        }
+        const word = body.slice(start, i);
+
+        // Skip move numbers (e.g., "1.", "12...", "1...e5" split) and game results
+        if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(word)) continue;
+        const strippedMoveNum = word.replace(/^\d+\.(?:\.\.)?/, '');
+        if (!strippedMoveNum) continue;
+
+        tokens.push({ type: 'san', value: strippedMoveNum });
+      }
+
+      return tokens;
+    }
+
+    function parsePgnToTree(pgnText) {
+      const headers = extractHeaders(pgnText);
+      const tokens = tokenizePgnBody(pgnText);
+      const root = { children: [] };
+      let index = 0;
+
+      function parseSequence(startParentNode, startFen) {
+        let currentParent = startParentNode;
+        let lastMoveNode = null;
+        let previousParent = startParentNode;
+        const simGame = new Chess(startFen);
+
+        while (index < tokens.length) {
+          const tok = tokens[index];
+
+          if (tok.type === 'rparen') {
+            index++;
+            return;
+          }
+
+          if (tok.type === 'lparen') {
+            index++;
+            // A variation in PGN branches from the position BEFORE the last move played
+            const branchFen = lastMoveNode ? lastMoveNode.fenBefore : simGame.fen();
+            parseSequence(previousParent, branchFen);
+            continue;
+          }
+
+          if (tok.type === 'comment') {
+            index++;
+            if (lastMoveNode && tok.value) {
+              lastMoveNode.hint = lastMoveNode.hint
+                ? `${lastMoveNode.hint} ${tok.value}`
+                : tok.value;
+            }
+            continue;
+          }
+
+          if (tok.type === 'san') {
+            index++;
+            // Clean Chess.com annotations like !, ?, !?, ?!
+            const cleanSan = tok.value.replace(/[!?]+$/g, '');
+            const fenBefore = simGame.fen();
+            const moveObj = simGame.move(cleanSan);
+            if (!moveObj) {
+              throw new Error(`Invalid or illegal move in PGN: "${tok.value}"`);
+            }
+
+            // Merge with existing child if the same move already exists at this node
+            let node = currentParent.children.find((c) => c.san === moveObj.san);
+            if (!node) {
+              node = {
+                san: moveObj.san,
+                fenBefore,
+                hint: '',
+                children: []
+              };
+              currentParent.children.push(node);
+            }
+
+            previousParent = currentParent;
+            lastMoveNode = node;
+            currentParent = node;
+          }
+        }
+      }
+
+      const initialFen = headers.FEN || new Chess().fen();
+      parseSequence(root, initialFen);
+
+      if (root.children.length === 0) {
+        throw new Error('No valid chess moves were found in that PGN.');
+      }
+
+      const detectedName =
+        headers.Opening ||
+        (headers.White && headers.Black && headers.White !== '?' && headers.Black !== '?'
+          ? `${headers.White} vs ${headers.Black}`
+          : '');
+
+      return { root, headers, detectedName };
+    }
+
+    // =========================================================================
+    // 3. STORAGE & LIBRARY MANAGEMENT
+    // =========================================================================
+    function loadCustomOpenings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomOpenings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getAllOpenings() {
+      return [
+        ...DEFAULT_OPENINGS.map((o) => ({ ...o, isCustom: false })),
+        ...loadCustomOpenings().map((o) => ({ ...o, isCustom: true }))
+      ];
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    const homeView = document.getElementById('home-view');
+    const practiceView = document.getElementById('practice-view');
+    const openingListEl = document.getElementById('opening-list');
+
+    const toggleImportBtn = document.getElementById('toggle-import-btn');
+    const importPanel = document.getElementById('import-panel');
+    const importNameInput = document.getElementById('import-name');
+    const importSideSelect = document.getElementById('import-side');
+    const importPgnInput = document.getElementById('import-pgn');
+    const importErrorEl = document.getElementById('import-error');
+    const saveImportBtn = document.getElementById('save-import-btn');
+    const generateSnippetBtn = document.getElementById('generate-snippet-btn');
+    const cancelImportBtn = document.getElementById('cancel-import-btn');
+    const snippetBox = document.getElementById('snippet-box');
+    const snippetOutput = document.getElementById('snippet-output');
+
+    const activeOpeningNameEl = document.getElementById('active-opening-name');
+    const playWhiteBtn = document.getElementById('play-white-btn');
+    const playBlackBtn = document.getElementById('play-black-btn');
     const statusCardEl = document.getElementById('status-card');
     const statusTitleEl = document.getElementById('status-title');
     const statusDetailEl = document.getElementById('status-detail');
     const actionRowEl = document.getElementById('action-row');
     const movesPlayedEl = document.getElementById('moves-played');
-    const playWhiteBtn = document.getElementById('play-white-btn');
-    const playBlackBtn = document.getElementById('play-black-btn');
+    const boardControlsEl = document.getElementById('board-controls');
+
+    const summaryCardEl = document.getElementById('summary-card');
+    const statTotalEl = document.getElementById('stat-total');
+    const statAccuracyEl = document.getElementById('stat-accuracy');
+    const statHelpedEl = document.getElementById('stat-helped');
+    const summaryReviewSectionEl = document.getElementById('summary-review-section');
+    const summaryReviewListEl = document.getElementById('summary-review-list');
+
+    const game = new Chess();
+    let activeOpening = null;
+    let activeTree = null;
+    let userColor = 'white';
+    let orientation = 'white';
+    let currentNode = null;
+    let isLocked = false;
+    let pendingTimeout = null;
+
+    // Branch attempt metrics
+    let turnHadMistakeOrHelp = false;
+    let totalUserMoves = 0;
+    let firstTryCorrectMoves = 0;
+    let missedMoveRecords = []; // { moveLabel, expected, reason }
+
+    // =========================================================================
+    // 5. HOME SCREEN & IMPORTER LOGIC
+    // =========================================================================
+    function showHome() {
+      if (pendingTimeout) clearTimeout(pendingTimeout);
+      practiceView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      renderOpeningList();
+    }
+
+    function renderOpeningList() {
+      const openings = getAllOpenings();
+      openingListEl.innerHTML = '';
+
+      for (const op of openings) {
+        const card = document.createElement('div');
+        card.className = 'opening-item';
+
+        const cleanPreview = op.pgn
+          .replace(/^\s*\[[^\]]*\]\s*$/gm, '')
+          .replace(/\{[^}]*\}/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        card.innerHTML = `
+          <div class="opening-item-top">
+            <div class="opening-item-title">${escapeHtml(op.name)}</div>
+            <span class="badge ${op.isCustom ? 'custom' : ''}">
+              ${op.isCustom ? 'Imported' : 'Built-in'} · ${op.defaultSide === 'black' ? 'Black' : 'White'}
+            </span>
+          </div>
+          <div class="opening-preview">${escapeHtml(cleanPreview)}</div>
+        `;
+
+        const actions = document.createElement('div');
+        actions.className = 'opening-actions';
+
+        const practiceBtn = document.createElement('button');
+        practiceBtn.type = 'button';
+        practiceBtn.className = 'primary small';
+        practiceBtn.textContent = 'Practice';
+        practiceBtn.addEventListener('click', () => launchOpening(op));
+        actions.appendChild(practiceBtn);
+
+        if (op.isCustom) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'small danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            const updated = loadCustomOpenings().filter((item) => item.id !== op.id);
+            saveCustomOpenings(updated);
+            renderOpeningList();
+          });
+          actions.appendChild(delBtn);
+        }
+
+        card.appendChild(actions);
+        openingListEl.appendChild(card);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    toggleImportBtn.addEventListener('click', () => {
+      importPanel.classList.toggle('hidden');
+      importErrorEl.classList.add('hidden');
+      snippetBox.classList.add('hidden');
+    });
+
+    cancelImportBtn.addEventListener('click', () => {
+      importPanel.classList.add('hidden');
+    });
+
+    function validateAndBuildImport() {
+      importErrorEl.classList.add('hidden');
+      const rawPgn = importPgnInput.value.trim();
+      if (!rawPgn) {
+        throw new Error('Please paste PGN text from Chess.com first.');
+      }
+
+      const parsed = parsePgnToTree(rawPgn);
+      const name =
+        importNameInput.value.trim() ||
+        parsed.detectedName ||
+        `Custom Opening (${new Date().toLocaleDateString()})`;
+      const defaultSide = importSideSelect.value === 'black' ? 'black' : 'white';
+      const id = 'custom-' + Date.now();
+
+      return { id, name, defaultSide, pgn: rawPgn, parsed };
+    }
+
+    saveImportBtn.addEventListener('click', () => {
+      try {
+        const { id, name, defaultSide, pgn } = validateAndBuildImport();
+        const customList = loadCustomOpenings();
+        const newOpening = { id, name, defaultSide, pgn };
+        customList.unshift(newOpening);
+        saveCustomOpenings(customList);
+
+        importNameInput.value = '';
+        importPgnInput.value = '';
+        importPanel.classList.add('hidden');
+        launchOpening({ ...newOpening, isCustom: true });
+      } catch (err) {
+        importErrorEl.textContent = err.message;
+        importErrorEl.classList.remove('hidden');
+      }
+    });
+
+    generateSnippetBtn.addEventListener('click', async () => {
+      try {
+        const { name, defaultSide, pgn } = validateAndBuildImport();
+        const slug = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+        const cleanSingleLinePgn = pgn.replace(/^\s*\[[^\]]*\]\s*$/gm, '').replace(/\s+/g, ' ').trim();
+        const snippet = `{
+  id: '${slug || 'opening-' + Date.now()}',
+  name: ${JSON.stringify(name)},
+  defaultSide: '${defaultSide}',
+  pgn: ${JSON.stringify(cleanSingleLinePgn)}
+},`;
+
+        snippetOutput.textContent = snippet;
+        snippetBox.classList.remove('hidden');
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(snippet);
+        }
+      } catch (err) {
+        importErrorEl.textContent = err.message;
+        importErrorEl.classList.remove('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 6. PRACTICE DRILL & BRANCH SUMMARY LOGIC
+    // =========================================================================
+    function launchOpening(openingObj) {
+      try {
+        activeTree = parsePgnToTree(openingObj.pgn);
+      } catch (err) {
+        alert(`Could not load opening PGN: ${err.message}`);
+        return;
+      }
+
+      activeOpening = openingObj;
+      userColor = openingObj.defaultSide === 'black' ? 'black' : 'white';
+      activeOpeningNameEl.textContent = openingObj.name;
+
+      playWhiteBtn.classList.toggle('active', userColor === 'white');
+      playBlackBtn.classList.toggle('active', userColor === 'black');
+
+      homeView.classList.add('hidden');
+      practiceView.classList.remove('hidden');
+
+      startDrill();
+    }
 
     function setStatus(tone, title, detail, actions = []) {
       statusCardEl.className = 'status-card' + (tone ? ` ${tone}` : '');
@@ -404,6 +994,12 @@
         btn.addEventListener('click', action.onClick);
         actionRowEl.appendChild(btn);
       }
+    }
+
+    function formatCurrentMoveLabel() {
+      const ply = game.history().length;
+      const moveNum = Math.floor(ply / 2) + 1;
+      return ply % 2 === 0 ? `Move ${moveNum} (White)` : `Move ${moveNum} (Black)`;
     }
 
     function updateMoveHistory() {
@@ -441,7 +1037,7 @@
 
     function syncBoard(lastMove = null, shapes = []) {
       const turnColor = game.turn() === 'w' ? 'white' : 'black';
-      const canUserMove = !isLocked && turnColor === userColor && currentNode.children.length > 0;
+      const canUserMove = !isLocked && turnColor === userColor && currentNode && currentNode.children.length > 0;
 
       ground.set({
         fen: game.fen(),
@@ -468,21 +1064,45 @@
       return [{ orig: m.from, dest: m.to, brush: 'green' }];
     }
 
-    function handleLineComplete() {
+    function showBranchSummary() {
       isLocked = true;
       syncBoard(ground.state.lastMove);
-      setStatus(
-        'good',
-        'Branch complete!',
-        `You finished this line of ${OPENING.name}.`,
-        [
-          {
-            label: 'Restart Line',
-            primary: true,
-            onClick: () => startDrill()
-          }
-        ]
-      );
+
+      statusCardEl.classList.add('hidden');
+      boardControlsEl.classList.add('hidden');
+      summaryCardEl.classList.remove('hidden');
+
+      const accuracy =
+        totalUserMoves > 0 ? Math.round((firstTryCorrectMoves / totalUserMoves) * 100) : 100;
+      const helpedCount = totalUserMoves - firstTryCorrectMoves;
+
+      statTotalEl.textContent = String(totalUserMoves);
+      statAccuracyEl.textContent = `${accuracy}%`;
+      statHelpedEl.textContent = String(helpedCount);
+
+      summaryReviewListEl.innerHTML = '';
+      if (missedMoveRecords.length === 0) {
+        summaryReviewSectionEl.classList.add('hidden');
+      } else {
+        summaryReviewSectionEl.classList.remove('hidden');
+        for (const item of missedMoveRecords) {
+          const li = document.createElement('li');
+          li.textContent = `${item.moveLabel}: expected ${item.expected} (${item.reason})`;
+          summaryReviewListEl.appendChild(li);
+        }
+      }
+    }
+
+    function recordTurnIssue(reason) {
+      if (!turnHadMistakeOrHelp) {
+        turnHadMistakeOrHelp = true;
+        const expected = currentNode.children.map((n) => n.san).join(' or ');
+        missedMoveRecords.push({
+          moveLabel: formatCurrentMoveLabel(),
+          expected,
+          reason
+        });
+      }
     }
 
     function playOpponentMove(branchNode) {
@@ -498,39 +1118,39 @@
         syncBoard(lastMove);
 
         if (currentNode.children.length === 0) {
-          handleLineComplete();
+          showBranchSummary();
         } else {
+          turnHadMistakeOrHelp = false;
           promptUserTurn(`Opponent played ${branchNode.san}. Your move!`);
         }
-      }, 450);
+      }, 420);
     }
 
     function promptUserTurn(customDetail = null) {
       if (currentNode.children.length === 0) {
-        handleLineComplete();
+        showBranchSummary();
         return;
       }
 
       const branchCount = currentNode.children.length;
       const defaultMsg =
         branchCount > 1
-          ? `Your turn (${branchCount} valid branches in this repertoire — play any of them).`
+          ? `Your turn (${branchCount} valid moves in this repertoire — play any of them).`
           : 'Your turn — find the opening move.';
 
       setStatus('', 'Your turn', customDetail || defaultMsg);
     }
 
-    function advanceAfterOpponentTurn() {
+    function advanceAfterUserTurn() {
       const choices = currentNode.children;
       if (choices.length === 0) {
-        handleLineComplete();
+        showBranchSummary();
         return;
       }
 
       if (choices.length === 1) {
         playOpponentMove(choices[0]);
       } else {
-        // Multiple opponent branches exist at this node: let user choose which branch to face
         isLocked = true;
         syncBoard(ground.state.lastMove);
         setStatus(
@@ -538,7 +1158,7 @@
           'Choose opponent branch',
           'Multiple opponent replies exist here. Pick which branch to continue:',
           choices.map((branch, idx) => ({
-            label: branch.label || branch.san,
+            label: branch.san,
             primary: idx === 0,
             onClick: () => playOpponentMove(branch)
           }))
@@ -547,6 +1167,7 @@
     }
 
     function handleWrongMove(attemptedSan) {
+      recordTurnIssue(`played ${attemptedSan}`);
       const expectedNodes = currentNode.children;
 
       setStatus(
@@ -558,8 +1179,14 @@
             label: 'Get Hint?',
             onClick: () => {
               const hintText = expectedNodes
-                .map((n) => n.hint || `Consider moving the ${n.san[0] === n.san[0].toUpperCase() ? n.san[0] : 'pawn'}.`)
+                .map((n) => {
+                  if (n.hint) return n.hint;
+                  const pieceLetter = n.san[0];
+                  const pieceNames = { N: 'Knight', B: 'Bishop', R: 'Rook', Q: 'Queen', K: 'King', O: 'King (castle)' };
+                  return `Move your ${pieceNames[pieceLetter] || 'pawn'}.`;
+                })
                 .join(' / ');
+
               setStatus('warn', 'Hint', hintText, [
                 {
                   label: 'Show Answer',
@@ -578,115 +1205,10 @@
     }
 
     function revealAnswer() {
+      recordTurnIssue('revealed answer');
       const expectedNodes = currentNode.children;
       const answerList = expectedNodes.map((n) => n.san).join(' or ');
       const arrows = expectedNodes.flatMap((n) => getMoveArrow(n.san));
       syncBoard(ground.state.lastMove, arrows);
 
       setStatus(
-        'warn',
-        `Answer: ${answerList}`,
-        'Play the highlighted move on the board to continue.',
-        []
-      );
-    }
-
-    function onUserMove(orig, dest) {
-      if (isLocked) {
-        syncBoard(ground.state.lastMove);
-        return;
-      }
-
-      const candidate = game.move({ from: orig, to: dest, promotion: 'q' });
-      if (!candidate) {
-        syncBoard(ground.state.lastMove);
-        return;
-      }
-
-      const matchedChild = currentNode.children.find((child) => child.san === candidate.san);
-
-      if (matchedChild) {
-        currentNode = matchedChild;
-        syncBoard([orig, dest], []);
-
-        if (currentNode.children.length === 0) {
-          handleLineComplete();
-        } else {
-          setStatus('good', `Correct! (${candidate.san})`, 'Advancing...');
-          pendingTimeout = setTimeout(() => {
-            advanceAfterOpponentTurn();
-          }, 350);
-        }
-      } else {
-        // Undo the wrong move on the board and show Wrong + Get Hint? / Show Answer
-        game.undo();
-        syncBoard(ground.state.lastMove, []);
-        handleWrongMove(candidate.san);
-      }
-    }
-
-    const ground = Chessground(document.getElementById('board'), {
-      fen: game.fen(),
-      orientation,
-      coordinates: true,
-      movable: {
-        free: false,
-        color: 'white',
-        dests: getLegalDests(),
-        showDests: true,
-        events: {
-          after: onUserMove
-        }
-      },
-      draggable: {
-        enabled: true,
-        showGhost: true
-      },
-      selectable: {
-        enabled: true
-      },
-      drawable: {
-        enabled: true
-      }
-    });
-
-    function startDrill() {
-      if (pendingTimeout) clearTimeout(pendingTimeout);
-      game.reset();
-      currentNode = OPENING.root;
-      isLocked = false;
-      orientation = userColor;
-      syncBoard(null, []);
-
-      if (userColor === 'white') {
-        promptUserTurn('You are White. Play 1.d4 to begin.');
-      } else {
-        advanceAfterOpponentTurn();
-      }
-    }
-
-    playWhiteBtn.addEventListener('click', () => {
-      userColor = 'white';
-      playWhiteBtn.classList.add('active');
-      playBlackBtn.classList.remove('active');
-      startDrill();
-    });
-
-    playBlackBtn.addEventListener('click', () => {
-      userColor = 'black';
-      playBlackBtn.classList.add('active');
-      playWhiteBtn.classList.remove('active');
-      startDrill();
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', startDrill);
-
-    document.getElementById('flip-btn').addEventListener('click', () => {
-      orientation = orientation === 'white' ? 'black' : 'white';
-      ground.set({ orientation });
-    });
-
-    startDrill();
-  </script>
-</body>
-</html>
