@@ -328,8 +328,7 @@
     }
 
     .side-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      border: 2px solid #fff;
     }
 
     .board-frame {
@@ -401,6 +400,7 @@
       font-size: 0.85rem;
       color: var(--text);
       line-height: 1.35;
+      white-space: pre-line;
     }
 
     .action-row {
@@ -469,16 +469,16 @@
       padding: 0.5rem 0.85rem;
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+      color: #fff;
+      background-color: var(--accent);
+      border: 1px solid var(--accent);
       border-radius: 8px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    button:hover {
-      background-color: var(--surface-alt);
+    button:hover:not(:disabled) {
+      background-color: var(--accent-hover);
     }
 
     button:active {
@@ -491,18 +491,22 @@
       transform: none;
     }
 
-    button.primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    button.primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
     button.danger {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      background-color: #dc2626;
+      border-color: #dc2626;
+    }
+
+    button.danger:hover:not(:disabled) {
+      background-color: #b91c1c;
+    }
+
+    #open-tree-btn {
+      background-color: #15803d;
+      border-color: #22c55e;
+    }
+
+    #open-tree-btn:hover {
+      background-color: #166534;
     }
 
     button.small {
@@ -510,6 +514,161 @@
       min-height: 34px;
       padding: 0.35rem 0.7rem;
       font-size: 0.8rem;
+    }
+
+    /* Line status colors */
+    :root {
+      --st-new: #71717a;
+      --st-learned: #3b82f6;
+      --st-partial: #f59e0b;
+      --st-perfect: #22c55e;
+    }
+
+    .st-new { --st: var(--st-new); }
+    .st-learned { --st: var(--st-learned); }
+    .st-partial { --st: var(--st-partial); }
+    .st-perfect { --st: var(--st-perfect); }
+
+    .branch-row.end-line {
+      border-left: 5px solid var(--st);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend i {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--st);
+    }
+
+    /* Tree View */
+    #tree-view {
+      width: min(96vw, 960px);
+    }
+
+    .tree-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .tree-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tree-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+    }
+
+    .tree-scroll svg {
+      display: block;
+    }
+
+    .tree-link {
+      fill: none;
+      stroke: #52525b;
+      stroke-width: 1.5;
+    }
+
+    .tree-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .tree-node rect {
+      fill: var(--bg);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+
+    .tree-node.leaf rect {
+      stroke: var(--st);
+      stroke-width: 2;
+      fill: color-mix(in srgb, var(--st) 22%, var(--bg));
+    }
+
+    .tree-node.skipped {
+      opacity: 0.6;
+    }
+
+    .tree-node.skipped rect {
+      stroke-dasharray: 5 4;
+    }
+
+    .tree-node:hover rect,
+    .tree-node:focus-visible rect {
+      stroke: var(--text);
+    }
+
+    .tree-node text {
+      fill: var(--text);
+      font-size: 12px;
+    }
+
+    .tree-node text.name {
+      font-weight: 700;
+    }
+
+    .tree-node text.status {
+      fill: #d4d4d8;
+      font-size: 10.5px;
+    }
+
+    /* Learn / Drill chooser */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal {
+      width: min(100%, 380px);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .replay-buttons {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .replay-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .review-list li {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .error-msg {
@@ -530,7 +689,10 @@
     <section id="home-view" class="container">
       <div class="home-header">
         <h1>Chess Openings Practice</h1>
-        <button id="toggle-import-btn" type="button" class="small primary">+ Import Chess.com PGN</button>
+        <div class="opening-actions">
+          <button id="open-tree-btn" type="button" class="small">Opening Tree</button>
+          <button id="toggle-import-btn" type="button" class="small primary">+ Import Chess.com PGN</button>
+        </div>
       </div>
 
       <!-- Collapsible Chess.com PGN Importer -->
@@ -569,7 +731,30 @@
       </div>
 
       <div id="opening-list" class="opening-list"></div>
-      <div class="last-updated">Updated Dec 12, 2026, 5:30 PM EST</div>
+      <div class="last-updated">Updated Dec 13, 2026, 11:47 AM EST</div>
+    </section>
+
+    <!-- TREE VIEW -->
+    <section id="tree-view" class="container hidden">
+      <div class="top-nav">
+        <button id="tree-home-btn" type="button" class="small">← Home</button>
+        <h1>Opening Tree</h1>
+        <span style="width: 64px;"></span>
+      </div>
+      <p class="opening-preview">
+        Tap a colored box (the end of a line) to learn or drill it. Tap a plain box to open that branch.
+      </p>
+      <div class="legend">
+        <span class="st-new"><i></i>Not started</span>
+        <span class="st-learned"><i></i>Learned, not drilled</span>
+        <span class="st-partial"><i></i>Drilled, some missed</span>
+        <span class="st-perfect"><i></i>Drilled, all correct</span>
+      </div>
+      <label>
+        Show
+        <select id="tree-filter"></select>
+      </label>
+      <div id="tree-list" class="opening-list"></div>
     </section>
 
     <!-- PRACTICE VIEW -->
@@ -600,6 +785,7 @@
           <div class="opening-actions">
             <button id="unskip-all-btn" type="button" class="small hidden">Unskip All</button>
             <button id="practice-all-btn" type="button" class="small primary">Practice All</button>
+            <button id="surprise-btn" type="button" class="small">Surprise Me</button>
           </div>
         </div>
         <div id="picker-empty-msg" class="error-msg hidden">
@@ -619,6 +805,18 @@
           <div id="status-title" class="status-title">Your turn</div>
           <div id="status-detail" class="status-detail">Play the first move of the opening.</div>
           <div id="action-row" class="action-row"></div>
+        </section>
+
+        <!-- Replay a finished line -->
+        <section id="replay-card" class="card hidden" style="width: 100%;">
+          <div id="replay-title" class="replay-title" aria-live="polite"></div>
+          <p id="replay-note" class="status-detail"></p>
+          <div class="replay-buttons">
+            <button id="replay-first-btn" type="button" aria-label="Go to start">⏮</button>
+            <button id="replay-prev-btn" type="button">◀ Back</button>
+            <button id="replay-next-btn" type="button">Next ▶</button>
+            <button id="replay-last-btn" type="button" aria-label="Go to end">⏭</button>
+          </div>
         </section>
 
         <!-- End-of-Branch Summary Card -->
@@ -649,6 +847,7 @@
             <button id="next-queued-btn" type="button" class="primary hidden">Next Branch in Queue</button>
             <button id="retry-branch-btn" type="button" class="primary">Retry Branch</button>
             <button id="choose-branch-btn" type="button" class="small">Branches</button>
+            <button id="summary-tree-btn" type="button" class="small">Tree</button>
             <button id="summary-home-btn" type="button">Home</button>
           </div>
         </section>
@@ -660,6 +859,20 @@
       </div>
     </section>
   </main>
+
+  <!-- Learn or Drill chooser -->
+  <div id="chooser" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
+    <div class="card modal">
+      <h2 id="chooser-title">Line</h2>
+      <p id="chooser-moves" class="opening-preview"></p>
+      <p>Do you want to learn this line or drill it?</p>
+      <div class="opening-actions">
+        <button id="chooser-learn-btn" type="button" class="primary">Learn Line</button>
+        <button id="chooser-drill-btn" type="button">Drill Line</button>
+        <button id="chooser-cancel-btn" type="button" class="small">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     const bootErrorEl = document.getElementById('boot-error');
@@ -682,34 +895,444 @@
     }
 
     // =========================================================================
-    // 1. PERMANENT OPENINGS LIBRARY
+    // 1. PERMANENT OPENINGS LIBRARY (10 Repertoire Openings with 5 Lines Each)
     // =========================================================================
     const DEFAULT_OPENINGS = [
       {
-        id: 'custom-opening-12-11-2026',
-        name: "Custom Opening (12/11/2026)",
-        defaultSide: 'white',
-        pgn: "1.Nf3 Nc6 2.e4 e5 3.Bc4"
-      },
-      {
-        id: 'qgd-modern-knight',
-        name: "Queen's Gambit Declined: Modern, Knight Defense",
-        defaultSide: 'white',
-        pgn: `1. d4 {Claim the center with the queen pawn.} Nf6 {Develop the kingside knight.} 2. c4 {Expand on the queenside.} e6 (2... c6 {Slav Defense: support d5 immediately.} 3. Nf3 d5) 3. Nf3 d5 4. Nc3 c6 {Semi-Slav triangle structure.} 5. Bg5 {Pin the f6 knight.} Nbd7 (5... Be7 {Orthodox sideline: break the pin.} 6. e3) 6. e3`
-      },
-      {
         id: 'italian-game',
-        name: 'Italian Game: Giuoco Piano & Two Knights',
+        name: 'Italian Game',
         defaultSide: 'white',
-        pgn: `1. e4 e5 2. Nf3 Nc6 3. Bc4 {Target f7 and develop rapidly.} Bc5 (3... Nf6 {Two Knights Defense: counterattack e4.} 4. d3 Be7) 4. c3 {Prepare d4 to build a strong center.} Nf6 5. d4 exd4 6. cxd4 Bb4+`
+        pgn: `1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 {Giuoco Piano} (4. d3 Nf6 5. O-O O-O 6. c3 d6 {Quiet Italian}) (3... Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 {Two Knights Defense} (5... Nxd5 6. Nxf7 Kxf7 {Fried Liver Attack})) (3... Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ {Blackburne Shilling Gambit})`
       },
       {
-        id: 'sicilian-open',
-        name: 'Sicilian Defense: Open Najdorf / Classical',
+        id: 'ruy-lopez',
+        name: 'Ruy Lopez',
+        defaultSide: 'white',
+        pgn: `1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O {Morphy Defense – Closed Ruy Lopez} (7... O-O 8. c3 d5 {Marshall Attack}) (5... Nxe4 6. d4 b5 7. Bb3 d5 {Open Ruy Lopez}) (4. Bxc6 dxc6 5. O-O f6 6. d4 exd4 7. Nxd4 {Exchange Variation}) (3... Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 {Berlin Defense})`
+      },
+      {
+        id: 'queens-gambit',
+        name: "Queen's Gambit",
+        defaultSide: 'white',
+        pgn: `1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 {Queen's Gambit Declined – Orthodox setup} (3... c5 4. cxd5 exd5 5. Nf3 Nc6 6. g3 Nf6 {Tarrasch Defense}) (2... dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 {Queen's Gambit Accepted}) (2... c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 {Slav Defense}) (2... e5 3. dxe5 d4 4. Nf3 Nc6 5. a3 Be6 {Albin Countergambit})`
+      },
+      {
+        id: 'english-opening',
+        name: 'English Opening',
+        defaultSide: 'white',
+        pgn: `1. c4 e5 2. Nc3 Nf6 3. g3 d5 4. cxd5 Nxd5 5. Bg2 Nb6 6. Nf3 Nc6 {King's English – Reversed Sicilian} (2... Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 Nf6 6. O-O O-O {Symmetrical English} (5. e4 d6 6. Nge2 Nge7 {Botvinnik System})) (3. Nf3 Nc6 4. e3 Bb4 5. Qc2 O-O 6. Nd5 Re8 {Four Knights English}) (1... Nf6 2. Nc3 e6 3. Nf3 d5 4. d4 Be7 5. Bg5 O-O 6. e3 h6 {English – ...Nf6 and ...e6})`
+      },
+      {
+        id: 'sicilian-defense',
+        name: 'Sicilian Defense',
         defaultSide: 'black',
-        pgn: `1. e4 c5 {Fight for d4 asymmetrically.} 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 (5... Nc6 {Classical Sicilian.} 6. Bg5 e6)`
+        pgn: `1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 {Najdorf Variation} (5... Nc6 6. Be2 e6 7. O-O Be7 {Classical Variation}) (5... g6 6. Be3 Bg7 7. f3 O-O {Dragon Variation}) (4... Nc6 5. Nc3 g6 6. Be3 Bg7 7. Be2 Nf6 {Accelerated Dragon}) (2... e6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Be3 a6 7. f3 {Scheveningen Variation})`
+      },
+      {
+        id: 'french-defense',
+        name: 'French Defense',
+        defaultSide: 'black',
+        pgn: `1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7 6. Bxe7 Qxe7 {Classical French} (3... Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 {Winawer Variation}) (3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 {Advance Variation}) (3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 {Exchange Variation}) (3. Nd2 c5 4. exd5 exd5 5. Ngf3 Nc6 {Tarrasch Variation})`
+      },
+      {
+        id: 'caro-kann-defense',
+        name: 'Caro-Kann Defense',
+        defaultSide: 'black',
+        pgn: `1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 {Classical Variation} (3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. O-O Nc6 {Advance Variation}) (3. exd5 cxd5 4. Bd3 Nc6 5. c3 Nf6 6. Bf4 {Exchange Variation} (4. c4 Nf6 5. Nc3 e6 6. Nf3 Bb4 {Panov-Botvinnik Attack})) (2. Nf3 d5 3. Nc3 Bg4 4. h3 Bxf3 5. Qxf3 {Two Knights Variation})`
+      },
+      {
+        id: 'slav-defense',
+        name: 'Slav Defense',
+        defaultSide: 'black',
+        pgn: `1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 {Main Line – ...dxc4} (3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 6. Bf4 {Exchange Variation}) (4. e3 Bf5 5. Nc3 e6 6. Nh4 Bg6 {Quiet Main Line} (4... g6 5. Nc3 Bg7 6. Bd3 O-O {Schlechter Variation})) (4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 {Semi-Slav setup})`
+      },
+      {
+        id: 'kings-indian-defense',
+        name: "King's Indian Defense",
+        defaultSide: 'black',
+        pgn: `1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 {Classical Variation} (5. f3 O-O 6. Be3 e5 {Sämisch Variation}) (3. Nf3 Bg7 4. g3 O-O 5. Bg2 d6 6. O-O {Fianchetto Variation}) (4... d6 5. f4 O-O 6. Nf3 c5 {Four Pawns Attack}) (5. Be2 O-O 6. Bg5 {Averbakh Variation})`
+      },
+      {
+        id: 'scandinavian-defense',
+        name: 'Scandinavian Defense',
+        defaultSide: 'black',
+        pgn: `1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 {Main Line – 3...Qa5} (3... Qd6 4. d4 Nf6 5. Nf3 c6 6. Ne5 {Modern Variation – 3...Qd6}) (2... Nf6 3. d4 Nxd5 4. c4 Nb6 5. Nc3 g6 {2...Nf6 – Portuguese/Gubinsky-Melts} (3. c4 e6 4. dxe6 Bxe6 5. Nf3 Nc6 {Icelandic Gambit})) (3... Qd8 4. d4 Nf6 5. Nf3 c6 {Center Counter – 3...Qd8})`
       }
     ];
+
+    // "Why this move" notes, keyed by the moves leading to (and including) that move.
+    // Imported openings get these too where their moves match; otherwise their PGN comments are shown.
+    const MOVE_NOTES = {
+      "e4": "Takes space in the center and opens paths for the queen and the king's bishop.",
+      "e4 e5": "Meets White in the center and stops e4 from dominating alone.",
+      "e4 e5 Nf3": "Develops a knight and attacks the e5 pawn.",
+      "e4 e5 Nf3 Nc6": "Develops and defends the e5 pawn.",
+      "e4 e5 Nf3 Nc6 Bc4": "Aims the bishop at f7, Black's weakest square early on.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5": "Mirrors White: develops actively and eyes f2.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3": "Prepares d4, to build a big pawn center.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6": "Develops and attacks the e4 pawn.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4": "Strikes the center, hitting both the bishop and the e5 pawn.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4": "Takes, so White can't keep pawns on both d4 and e5.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4": "Recaptures, giving White two central pawns and attacking the bishop.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+": "Saves the bishop with check, gaining time.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3": "Blocks the check while developing. White offers the e4 pawn.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4": "Grabs the pawn. Black's knight on e4 uses the pin on c3.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3": "Quietly protects e4 and opens the dark-squared bishop.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6": "Develops and puts pressure on e4.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O": "Gets the king to safety and brings the rook toward the center.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O O-O": "Black castles too, for king safety.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O O-O c3": "Gives the bishop a retreat and prepares a later d4.",
+      "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O O-O c3 d6": "Supports e5 and opens the light-squared bishop.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6": "Counterattacks e4 instead of copying White's bishop.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5": "Attacks f7 with both the knight and the bishop.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5": "Blocks the bishop's path to f7.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5": "Takes the pawn and attacks the c6 knight.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5": "Attacks the c4 bishop instead of recapturing right away.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+": "Moves the bishop away with check, keeping the extra pawn.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6": "Blocks the check and challenges the d5 pawn.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6": "Takes on c6, staying a pawn ahead.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6": "Recaptures. Black is a pawn down but gets quick, active play.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5": "Recaptures naturally, but allows a dangerous sacrifice on f7. Na5 is safer.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7": "Sacrifices the knight, forking queen and rook to drag the king out.",
+      "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7": "The king must take, and it will be exposed in the center.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4": "A trap: it looks like e5 is free to take. If White doesn't bite, it's weaker than Bc5.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5": "Falls for the trap. Castling, c3 or Nxd4 are much safer.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5": "Attacks the e5 knight and the g2 pawn at once.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7": "Forks queen and rook, but it's a mistake. Bxf7+ was better.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2": "Ignores the fork and goes after White's king side.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1": "Saves the rook but allows a crushing check. White is in deep trouble.",
+      "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+": "Wins a pawn with check. If Be2, then Nf3 is checkmate.",
+      "e4 e5 Nf3 Nc6 Bb5": "Pressures the c6 knight, which defends e5.",
+      "e4 e5 Nf3 Nc6 Bb5 a6": "Asks the bishop to decide: retreat or trade.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4": "Retreats while keeping the pressure on c6.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6": "Develops and attacks e4.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O": "Castles and lets Black take e4 for now, since White can win it back.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7": "Develops solidly and prepares to castle.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1": "Defends the e4 pawn with the rook.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5": "Chases the bishop and ends the threat to the c6 knight.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3": "Retreats to a strong diagonal aimed at f7.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6": "Firmly supports e5.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3": "Prepares d4 and gives the bishop a retreat on c2.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O": "Castles before the center opens.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O": "Castles first, keeping the option of a quick d5.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3": "Prepares d4 and keeps a retreat for the bishop.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5": "Offers a pawn to open lines for an attack on White's king.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4": "Takes the pawn and fights for active piece play.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4": "Opens the center to use White's lead in castling.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5": "Pushes the bishop off the line to the king.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3": "Retreats and eyes d5.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5": "Supports the knight on e4 and holds the center.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6": "Trades bishop for knight to damage Black's pawn structure.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6": "Recaptures toward the queen, opening lines for queen and bishop.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O": "Castles. Grabbing e5 right away would let Black win the pawn back.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6": "Defends e5 with a pawn.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4": "Challenges e5 and opens the center.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4": "Trades in the center.",
+      "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4": "Recaptures. White has the healthier pawn majority for an endgame.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6": "Counterattacks e4 instead of asking the bishop to move.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O": "Castles, offering e4 for quick development.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4": "Takes the pawn.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4": "Opens the center while Black's king is still there.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6": "Retreats and attacks the b5 bishop.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6": "Trades before the bishop is lost for nothing.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": "Recaptures and opens the d-file and the bishop's diagonal.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5": "Wins the pawn back and attacks the d6 knight.",
+      "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": "Moves to a safe, active square. Black keeps the bishop pair.",
+      "d4": "Takes central space with a pawn the queen already protects.",
+      "d4 d5": "Claims an equal share of the center.",
+      "d4 d5 c4": "Attacks d5 from the side, offering a pawn to pull it away.",
+      "d4 d5 c4 e6": "Declines the gambit and supports d5.",
+      "d4 d5 c4 e6 Nc3": "Develops and adds pressure on d5.",
+      "d4 d5 c4 e6 Nc3 Nf6": "Develops and defends d5.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5": "Pins the f6 knight, which helps guard d5.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": "Breaks the pin.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3": "Supports d4 and opens the light-squared bishop.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O": "Gets the king safe.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3": "Develops and controls e5.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6": "Asks the bishop what it wants to do.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4": "Keeps the pin on the knight.",
+      "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6": "Prepares to develop the light-squared bishop to b7.",
+      "d4 d5 c4 e6 Nc3 c5": "Hits back at d4 right away.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5": "Trades to leave Black with a target on d5.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5 exd5": "Recaptures and keeps a pawn in the center.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3": "Develops and supports d4.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6": "Develops and increases the pressure on d4.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3": "Prepares Bg2, aiming at the d5 pawn.",
+      "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6": "Develops and defends d5.",
+      "d4 d5 c4 dxc4": "Accepts the pawn, giving up the center for now.",
+      "d4 d5 c4 dxc4 Nf3": "Develops and stops a quick e5.",
+      "d4 d5 c4 dxc4 Nf3 Nf6": "Develops and controls e4.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3": "Opens the bishop's path to take back on c4.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6": "Opens the dark-squared bishop.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4": "Wins the pawn back.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5": "Challenges White's d4 pawn.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O": "Gets the king safe.",
+      "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6": "Prepares b5 to gain space and kick the bishop.",
+      "d4 d5 c4 c6": "Supports d5 without shutting in the light-squared bishop.",
+      "d4 d5 c4 c6 Nf3": "Develops and controls e5.",
+      "d4 d5 c4 c6 Nf3 Nf6": "Develops and controls e4.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3": "Develops and pressures d5.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4": "Takes the pawn now that b5 can help hold it.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4": "Stops b5, so White can regain the pawn.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5": "Develops the bishop outside the pawn chain and controls e4.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3": "Prepares Bxc4.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6": "Solidifies and opens the other bishop.",
+      "d4 d5 c4 e5": "A counter-gambit: Black offers a pawn for activity.",
+      "d4 d5 c4 e5 dxe5": "Accepts the pawn.",
+      "d4 d5 c4 e5 dxe5 d4": "Pushes a wedge deep into White's side.",
+      "d4 d5 c4 e5 dxe5 d4 Nf3": "Develops and attacks d4.",
+      "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6": "Defends d4 and attacks e5.",
+      "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3": "Stops Bb4+ and Nb4.",
+      "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3 Be6": "Develops and attacks the c4 pawn.",
+      "c4": "Controls d5 from the side.",
+      "c4 e5": "Takes the center, like a Sicilian with colors reversed.",
+      "c4 e5 Nc3": "Develops and controls d5 and e4.",
+      "c4 e5 Nc3 Nf6": "Develops and fights for d5 and e4.",
+      "c4 e5 Nc3 Nf6 g3": "Prepares to put the bishop on g2.",
+      "c4 e5 Nc3 Nf6 g3 d5": "Breaks open the center before White is set up.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5": "Takes the pawn.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5": "Recaptures with the knight.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2": "Aims down the long diagonal at the d5 knight.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6": "Steps away from the bishop's pressure and avoids a trade.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3": "Develops and attacks e5.",
+      "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6": "Defends e5.",
+      "c4 e5 Nc3 Nf6 Nf3": "Develops and attacks e5.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6": "Defends e5.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3": "Prepares d4 and opens the light-squared bishop.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4": "Pins pressure on the c3 knight.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2": "Guards c3 so White won't get doubled pawns.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 O-O": "Gets the king safe.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 O-O Nd5": "Jumps to a strong central square and attacks the b4 bishop.",
+      "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 O-O Nd5 Re8": "Supports e5 and prepares to retreat the bishop to f8.",
+      "c4 e5 Nc3 Nc6": "Develops and defends e5.",
+      "c4 e5 Nc3 Nc6 g3": "Prepares Bg2 to control d5.",
+      "c4 e5 Nc3 Nc6 g3 g6": "Black also fianchettoes the bishop.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2": "Strengthens White's grip on d5.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7": "Supports e5 along the long diagonal.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3": "Develops and attacks e5.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6": "Develops and controls d5 and e4.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O": "Gets the king safe.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O O-O": "Black does the same.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4": "Clamps down on d5, the Botvinnik setup.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6": "Supports e5.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2": "Develops without blocking the f-pawn.",
+      "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 Nge7": "Black copies, keeping the f-pawn free too.",
+      "c4 Nf6": "Develops flexibly and controls d5 and e4.",
+      "c4 Nf6 Nc3": "Develops and prepares e4.",
+      "c4 Nf6 Nc3 e6": "Prepares d5.",
+      "c4 Nf6 Nc3 e6 Nf3": "Develops and controls e5 and d4.",
+      "c4 Nf6 Nc3 e6 Nf3 d5": "Claims the center.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4": "Takes a share of the center, reaching Queen's Gambit positions.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4 Be7": "Develops and prepares to castle.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4 Be7 Bg5": "Pins the f6 knight.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4 Be7 Bg5 O-O": "Gets the king safe.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4 Be7 Bg5 O-O e3": "Supports d4 and opens the bishop.",
+      "c4 Nf6 Nc3 e6 Nf3 d5 d4 Be7 Bg5 O-O e3 h6": "Asks the bishop to move or trade.",
+      "e4 c5": "Fights for d4 with a side pawn, creating an unbalanced game.",
+      "e4 c5 Nf3": "Develops and prepares d4.",
+      "e4 c5 Nf3 d6": "Controls e5 and prepares Nf6.",
+      "e4 c5 Nf3 d6 d4": "Opens the center.",
+      "e4 c5 Nf3 d6 d4 cxd4": "Trades a side pawn for a central one.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4": "Recaptures with an active knight.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6": "Develops and attacks e4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3": "Defends e4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": "Stops pieces from using b5 and prepares e5 or b5.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3": "Develops and supports the d4 knight.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5": "Gains space and pushes the knight back.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3": "Retreats to safety.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6": "Develops and controls d5.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6": "Develops and challenges the d4 knight.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2": "Develops quietly and prepares to castle.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e6": "Controls d5 and opens the dark-squared bishop.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e6 O-O": "Gets the king safe.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e6 O-O Be7": "Develops and prepares to castle.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6": "Prepares to put the bishop on the long diagonal.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3": "Develops and supports d4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7": "The \"dragon\" bishop aims at the center and queen side.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3": "Protects e4 and stops Ng4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O": "Gets the king safe.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6": "Develops and hits the d4 knight.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3": "Develops and protects e4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3 g6": "Prepares Bg7.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3 g6 Be3": "Supports the d4 knight.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3 g6 Be3 Bg7": "Adds more pressure on d4.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3 g6 Be3 Bg7 Be2": "Develops and prepares to castle.",
+      "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nc6 Nc3 g6 Be3 Bg7 Be2 Nf6": "Develops and attacks e4.",
+      "e4 c5 Nf3 e6": "Controls d5 and opens the bishop.",
+      "e4 c5 Nf3 e6 d4": "Opens the center.",
+      "e4 c5 Nf3 e6 d4 cxd4": "Trades a side pawn for a central one.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4": "Recaptures.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6": "Develops and attacks e4.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3": "Defends e4.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6": "Controls e5, making a small but sturdy center.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be3": "Develops and supports d4.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be3 a6": "Keeps pieces off b5 and prepares queen-side play.",
+      "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be3 a6 f3": "Protects e4 and prepares a king-side pawn advance.",
+      "e4 e6": "Prepares d5 with support.",
+      "e4 e6 d4": "Takes the full center.",
+      "e4 e6 d4 d5": "Challenges e4 immediately.",
+      "e4 e6 d4 d5 Nc3": "Defends e4.",
+      "e4 e6 d4 d5 Nc3 Nf6": "Attacks e4 again.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5": "Pins the knight that pressures e4.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7": "Breaks the pin.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5": "Gains space and chases the f6 knight.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7": "Retreats, ready to strike back with c5.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7": "Trades bishops.",
+      "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7": "Recaptures and develops the queen.",
+      "e4 e6 d4 d5 Nc3 Bb4": "Pins the knight, renewing the threat to e4.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5": "Closes the center and gains space.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5 c5": "Attacks the base of White's pawn chain.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3": "Makes the bishop decide.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+": "Gives up the bishop to damage White's pawns.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3": "Recaptures, which also reinforces d4.",
+      "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7": "Develops while keeping the c- and g-files flexible.",
+      "e4 e6 d4 d5 e5": "Grabs space and avoids a trade.",
+      "e4 e6 d4 d5 e5 c5": "Attacks d4, the base of the chain.",
+      "e4 e6 d4 d5 e5 c5 c3": "Supports d4.",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6": "Adds pressure on d4.",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3": "Defends d4 again.",
+      "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6": "Piles up on d4 and eyes b2.",
+      "e4 e6 d4 d5 exd5": "Trades to reach a simple, open position.",
+      "e4 e6 d4 d5 exd5 exd5": "Recaptures, freeing the light-squared bishop.",
+      "e4 e6 d4 d5 exd5 exd5 Nf3": "Develops.",
+      "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6": "Develops.",
+      "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3": "Takes a good diagonal toward h7.",
+      "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6": "Mirrors White on an equally good diagonal.",
+      "e4 e6 d4 d5 Nd2": "Defends e4 without allowing Bb4 to pin and double pawns.",
+      "e4 e6 d4 d5 Nd2 c5": "Strikes at d4 while the knight blocks White's bishop.",
+      "e4 e6 d4 d5 Nd2 c5 exd5": "Resolves the center.",
+      "e4 e6 d4 d5 Nd2 c5 exd5 exd5": "Recaptures and frees the bishop.",
+      "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3": "Develops and supports d4.",
+      "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6": "Develops and pressures d4.",
+      "e4 c6": "Prepares d5 while keeping the light-squared bishop free.",
+      "e4 c6 d4": "Takes the full center.",
+      "e4 c6 d4 d5": "Challenges e4.",
+      "e4 c6 d4 d5 Nc3": "Defends e4.",
+      "e4 c6 d4 d5 Nc3 dxe4": "Trades in the center.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4": "Recaptures with a central knight.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5": "Develops the bishop with a hit on the knight.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3": "Retreats and attacks the bishop.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6": "Keeps the bishop safe on the same diagonal.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4": "Threatens h5 to trap the bishop.",
+      "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6": "Makes an escape square on h7.",
+      "e4 c6 d4 d5 e5": "Gains space.",
+      "e4 c6 d4 d5 e5 Bf5": "Gets the bishop out before e6 shuts it in.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3": "Develops calmly.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6": "Builds a solid chain and opens the other bishop.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2": "Develops and prepares to castle.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5": "Attacks White's d4 pawn.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O": "Gets the king safe.",
+      "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6": "Adds pressure on d4.",
+      "e4 c6 d4 d5 exd5": "Trades in the center.",
+      "e4 c6 d4 d5 exd5 cxd5": "Recaptures, keeping a central pawn.",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3": "Stops Black's bishop from using f5 comfortably.",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6": "Develops and pressures d4.",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3": "Supports d4.",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6": "Develops.",
+      "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4": "Develops the bishop outside the pawn chain.",
+      "e4 c6 d4 d5 exd5 cxd5 c4": "Attacks d5 right away for open, active play.",
+      "e4 c6 d4 d5 exd5 cxd5 c4 Nf6": "Defends d5.",
+      "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3": "Adds pressure on d5.",
+      "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6": "Supports d5.",
+      "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3": "Develops.",
+      "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4": "Pins the c3 knight to ease the pressure on d5.",
+      "e4 c6 Nf3": "Develops first, keeping d4 for later.",
+      "e4 c6 Nf3 d5": "Challenges e4.",
+      "e4 c6 Nf3 d5 Nc3": "Defends e4.",
+      "e4 c6 Nf3 d5 Nc3 Bg4": "Pins the f3 knight to the queen.",
+      "e4 c6 Nf3 d5 Nc3 Bg4 h3": "Asks the bishop to trade or retreat.",
+      "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3": "Trades the bishop for the knight.",
+      "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3": "Recaptures and develops the queen. White gets the bishop pair.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6": "Supports d5 and builds a very solid center.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3": "Defends c4 and opens the light-squared bishop.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7": "Develops and prepares c5 or e5.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3": "Develops and protects c4.",
+      "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4": "Takes once the bishop has moved, so White spends an extra move.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3": "Protects c4 and keeps things solid.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5": "Gets the bishop out before playing e6.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3": "Develops and pressures d5.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6": "Supports d5 and opens the other bishop.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4": "Goes after the f5 bishop.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6": "Keeps the bishop, inviting Nxg6 hxg6.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 g6": "Prepares to fianchetto the other bishop.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 g6 Nc3": "Develops.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 g6 Nc3 Bg7": "Supports the center from the long diagonal.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 g6 Nc3 Bg7 Bd3": "Develops and prepares to castle.",
+      "d4 d5 c4 c6 Nf3 Nf6 e3 g6 Nc3 Bg7 Bd3 O-O": "Gets the king safe.",
+      "d4 d5 c4 c6 cxd5": "Trades to reach a symmetrical position.",
+      "d4 d5 c4 c6 cxd5 cxd5": "Recaptures, keeping the center.",
+      "d4 d5 c4 c6 cxd5 cxd5 Nc3": "Develops and pressures d5.",
+      "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6": "Defends d5.",
+      "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3": "Develops.",
+      "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6": "Develops and pressures d4.",
+      "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4": "Develops the bishop before playing e3.",
+      "d4 Nf6": "Controls e4 without committing a center pawn yet.",
+      "d4 Nf6 c4": "Takes more space and supports Nc3.",
+      "d4 Nf6 c4 g6": "Prepares to fianchetto the bishop.",
+      "d4 Nf6 c4 g6 Nc3": "Develops and prepares e4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7": "Aims the bishop at White's center.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4": "Builds a broad pawn center.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": "Stops e5 and prepares Black's own e5.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3": "Develops and supports d4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": "Gets the king safe before counterattacking.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": "Develops and prepares to castle.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": "Strikes back at White's center.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O": "Castles, keeping the tension.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6": "Develops and pressures d4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3": "Makes e4 very solid and stops Ng4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O": "Gets the king safe.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3": "Develops and supports d4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5": "Challenges d4.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4": "Grabs even more space with a fourth pawn.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O": "Castles before hitting back.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3": "Develops and supports the big center.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5": "Attacks d4 to break up the pawns.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2": "Develops quietly before choosing a plan.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O": "Gets the king safe.",
+      "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5": "Pins the knight and makes e5 harder to play.",
+      "d4 Nf6 c4 g6 Nf3": "Develops and keeps options open.",
+      "d4 Nf6 c4 g6 Nf3 Bg7": "Develops on the long diagonal.",
+      "d4 Nf6 c4 g6 Nf3 Bg7 g3": "White will fianchetto too, to contest that diagonal.",
+      "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O": "Gets the king safe.",
+      "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2": "Completes the fianchetto.",
+      "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6": "Controls e5 and prepares e5 or c5.",
+      "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O": "Gets the king safe.",
+      "e4 d5": "Challenges e4 on the very first move.",
+      "e4 d5 exd5": "Takes the pawn.",
+      "e4 d5 exd5 Qxd5": "Recaptures at once, bringing the queen out early.",
+      "e4 d5 exd5 Qxd5 Nc3": "Develops and attacks the queen, gaining time.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5": "Moves to a safe, active square.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4": "Takes the center.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6": "Gives the queen a way back and controls d5.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4": "Develops toward f7.",
+      "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5": "Develops the bishop before playing e6.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6": "Keeps the queen central and supports later moves.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4": "Takes the center.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6": "Makes a retreat square and controls d5.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5": "Plants the knight in the center.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8": "Returns home: very safe, but it gives White time.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8 d4": "Takes the center.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3": "Develops.",
+      "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 c6": "Builds a solid setup and controls d5.",
+      "e4 d5 exd5 Nf6": "Delays recapturing, to take on d5 with the knight.",
+      "e4 d5 exd5 Nf6 d4": "Takes the center and lets Black have d5 back.",
+      "e4 d5 exd5 Nf6 d4 Nxd5": "Regains the pawn.",
+      "e4 d5 exd5 Nf6 d4 Nxd5 c4": "Chases the knight and gains space.",
+      "e4 d5 exd5 Nf6 d4 Nxd5 c4 Nb6": "Retreats and watches c4.",
+      "e4 d5 exd5 Nf6 d4 Nxd5 c4 Nb6 Nc3": "Develops and controls d5.",
+      "e4 d5 exd5 Nf6 d4 Nxd5 c4 Nb6 Nc3 g6": "Prepares Bg7 to pressure d4.",
+      "e4 d5 exd5 Nf6 c4": "Tries to keep the extra pawn.",
+      "e4 d5 exd5 Nf6 c4 e6": "Offers a pawn to open lines.",
+      "e4 d5 exd5 Nf6 c4 e6 dxe6": "Accepts the gambit.",
+      "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6": "Recaptures with development, pressing c4.",
+      "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 Nf3": "Develops.",
+      "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 Nf3 Nc6": "Develops quickly, playing for activity instead of the pawn.",
+    };
 
     const STORAGE_KEY = 'chess_openings_custom_v1';
     const PROGRESS_KEY = 'chess_openings_progress_v1';
@@ -781,10 +1404,22 @@
         const word = body.slice(start, i);
 
         if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(word)) continue;
-        const strippedMoveNum = word.replace(/^\d+\.(?:\.\.)?/, '');
-        if (!strippedMoveNum) continue;
 
-        tokens.push({ type: 'san', value: strippedMoveNum });
+        const moveNumMatch = word.match(/^(\d+)\.(\.\.)?(.*)$/);
+        if (moveNumMatch) {
+          const moveNumber = parseInt(moveNumMatch[1], 10);
+          const isBlackMove = Boolean(moveNumMatch[2]);
+          const plyOfMove = (moveNumber - 1) * 2 + (isBlackMove ? 1 : 0);
+          const sanPart = moveNumMatch[3];
+          if (sanPart) {
+            tokens.push({ type: 'san', value: sanPart, explicitPly: plyOfMove });
+          } else {
+            tokens.push({ type: 'next_ply', ply: plyOfMove });
+          }
+          continue;
+        }
+
+        tokens.push({ type: 'san', value: word, explicitPly: null });
       }
 
       return tokens;
@@ -807,6 +1442,8 @@
           const leafId = pathNodes.map((n) => n.san).join('_') || 'root';
           node.leafId = leafId;
           node.shortLine = node.prefixLine;
+          node.leafNodes = [node];
+          node.leafIds = [leafId];
           leafNodes.push(node);
           return [node];
         }
@@ -827,17 +1464,35 @@
       return leafNodes;
     }
 
+    function findAncestorForPly(startNode, lineParentNode, desiredPly) {
+      const desiredParentPly = desiredPly - 1;
+      let cursor = startNode || lineParentNode;
+      while (cursor) {
+        if (cursor.ply === desiredParentPly) {
+          return cursor;
+        }
+        cursor = cursor.parent;
+      }
+      return startNode ? startNode.parent : lineParentNode;
+    }
+
     function parsePgnToTree(pgnText) {
       const headers = extractHeaders(pgnText);
       const tokens = tokenizePgnBody(pgnText);
-      const root = { children: [], san: 'Start', ply: -1 };
+      const root = {
+        children: [],
+        san: 'Start',
+        ply: -1,
+        parent: null,
+        fenAfter: headers.FEN || new Chess().fen()
+      };
       let index = 0;
 
-      function parseSequence(startParentNode, startFen, startPly) {
-        let currentParent = startParentNode;
+      function parseSequence(lineParentNode, startFen, startPly) {
+        let currentParent = lineParentNode;
         let lastMoveNode = null;
-        let previousParent = startParentNode;
         let ply = startPly;
+        let pendingExplicitPly = null;
         const simGame = new Chess(startFen);
 
         while (index < tokens.length) {
@@ -850,9 +1505,36 @@
 
           if (tok.type === 'lparen') {
             index++;
-            const branchFen = lastMoveNode ? lastMoveNode.fenBefore : simGame.fen();
-            const branchPly = lastMoveNode ? lastMoveNode.ply : ply;
-            parseSequence(previousParent, branchFen, branchPly);
+            let firstMovePly = null;
+            for (let look = index; look < tokens.length; look++) {
+              const ahead = tokens[look];
+              if (ahead.type === 'next_ply') {
+                firstMovePly = ahead.ply;
+                break;
+              }
+              if (ahead.type === 'san') {
+                firstMovePly = ahead.explicitPly !== null ? ahead.explicitPly : null;
+                break;
+              }
+              if (ahead.type === 'comment' || ahead.type === 'lparen') {
+                continue;
+              }
+              break;
+            }
+
+            let branchParent;
+            if (firstMovePly !== null) {
+              branchParent = findAncestorForPly(lastMoveNode, lineParentNode, firstMovePly);
+            } else {
+              branchParent = lastMoveNode ? lastMoveNode.parent : lineParentNode;
+            }
+
+            const branchFen = branchParent
+              ? (branchParent.fenAfter || branchParent.fenBefore || startFen)
+              : startFen;
+            const branchPly = branchParent ? branchParent.ply + 1 : startPly;
+
+            parseSequence(branchParent, branchFen, branchPly);
             continue;
           }
 
@@ -866,8 +1548,19 @@
             continue;
           }
 
+          if (tok.type === 'next_ply') {
+            index++;
+            pendingExplicitPly = tok.ply;
+            continue;
+          }
+
           if (tok.type === 'san') {
             index++;
+            const targetPly = tok.explicitPly !== null
+              ? tok.explicitPly
+              : (pendingExplicitPly !== null ? pendingExplicitPly : ply);
+            pendingExplicitPly = null;
+
             const cleanSan = tok.value.replace(/(\$\d+|[!?]+)+$/g, '');
             const fenBefore = simGame.fen();
             const moveObj = simGame.move(cleanSan);
@@ -879,18 +1572,19 @@
             if (!node) {
               node = {
                 san: moveObj.san,
-                ply,
+                ply: targetPly,
                 fenBefore,
+                fenAfter: simGame.fen(),
                 hint: '',
+                parent: currentParent,
                 children: []
               };
               currentParent.children.push(node);
             }
 
-            previousParent = currentParent;
             lastMoveNode = node;
             currentParent = node;
-            ply++;
+            ply = targetPly + 1;
           }
         }
       }
@@ -954,65 +1648,78 @@
       return `${openingId}::${side}`;
     }
 
-    function getProgressBucket(openingId, side) {
-      const store = loadProgressStore();
-      const key = getBucketKey(openingId, side);
-      const bucket = store[key] || {};
+    function normalizeBucket(bucket = {}) {
+      const list = (v) => (Array.isArray(v) ? v : []);
       return {
-        completedLeafIds: Array.isArray(bucket.completedLeafIds) ? bucket.completedLeafIds : [],
-        skippedLeafIds: Array.isArray(bucket.skippedLeafIds) ? bucket.skippedLeafIds : []
+        completedLeafIds: list(bucket.completedLeafIds),
+        skippedLeafIds: list(bucket.skippedLeafIds),
+        learnedLeafIds: list(bucket.learnedLeafIds),
+        drillResults: bucket.drillResults || {}
       };
     }
 
-    function markLeafCompleted(openingId, side, leafId) {
-      if (!leafId) return;
+    function getProgressBucket(openingId, side) {
+      return normalizeBucket(loadProgressStore()[getBucketKey(openingId, side)]);
+    }
+
+    function updateBucket(openingId, side, mutate) {
       const store = loadProgressStore();
       const key = getBucketKey(openingId, side);
-      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
-      const completed = new Set(bucket.completedLeafIds || []);
-      completed.add(leafId);
-      store[key] = {
-        completedLeafIds: Array.from(completed),
-        skippedLeafIds: Array.from(new Set(bucket.skippedLeafIds || []))
-      };
+      const bucket = normalizeBucket(store[key]);
+      mutate(bucket);
+      store[key] = bucket;
       saveProgressStore(store);
+    }
+
+    // Records a finished drill. The line's color reflects the latest attempt.
+    function markLeafDrilled(openingId, side, leafId, allCorrect) {
+      if (!leafId) return;
+      updateBucket(openingId, side, (b) => {
+        b.completedLeafIds = Array.from(new Set([...b.completedLeafIds, leafId]));
+        b.drillResults[leafId] = allCorrect ? 'perfect' : 'missed';
+      });
+    }
+
+    function markLeafLearned(openingId, side, leafId) {
+      if (!leafId) return;
+      updateBucket(openingId, side, (b) => {
+        b.learnedLeafIds = Array.from(new Set([...b.learnedLeafIds, leafId]));
+      });
+    }
+
+    const STATUS_LABELS = {
+      new: 'Not started',
+      learned: 'Learned',
+      partial: 'Some missed',
+      perfect: 'All correct'
+    };
+
+    function getLineStatus(bucket, leafId) {
+      if (bucket.drillResults[leafId] === 'perfect') return 'perfect';
+      // Lines completed before results were tracked have no score, so they count as "some missed".
+      if (bucket.drillResults[leafId] === 'missed' || bucket.completedLeafIds.includes(leafId)) return 'partial';
+      return bucket.learnedLeafIds.includes(leafId) ? 'learned' : 'new';
     }
 
     function toggleSkipLeafIds(openingId, side, targetLeafIds) {
-      const store = loadProgressStore();
-      const key = getBucketKey(openingId, side);
-      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
-      const skipped = new Set(bucket.skippedLeafIds || []);
-      const allAlreadySkipped = targetLeafIds.length > 0 && targetLeafIds.every((id) => skipped.has(id));
-
-      for (const id of targetLeafIds) {
-        if (allAlreadySkipped) {
-          skipped.delete(id);
-        } else {
-          skipped.add(id);
+      updateBucket(openingId, side, (b) => {
+        const skipped = new Set(b.skippedLeafIds);
+        const allAlreadySkipped = targetLeafIds.length > 0 && targetLeafIds.every((id) => skipped.has(id));
+        for (const id of targetLeafIds) {
+          if (allAlreadySkipped) {
+            skipped.delete(id);
+          } else {
+            skipped.add(id);
+          }
         }
-      }
-
-      store[key] = {
-        completedLeafIds: Array.from(new Set(bucket.completedLeafIds || [])),
-        skippedLeafIds: Array.from(skipped)
-      };
-      saveProgressStore(store);
+        b.skippedLeafIds = Array.from(skipped);
+      });
     }
 
     function unskipLeafIds(openingId, side, targetLeafIds) {
-      const store = loadProgressStore();
-      const key = getBucketKey(openingId, side);
-      const bucket = store[key] || { completedLeafIds: [], skippedLeafIds: [] };
-      const skipped = new Set(bucket.skippedLeafIds || []);
-      for (const id of targetLeafIds) {
-        skipped.delete(id);
-      }
-      store[key] = {
-        completedLeafIds: Array.from(new Set(bucket.completedLeafIds || [])),
-        skippedLeafIds: Array.from(skipped)
-      };
-      saveProgressStore(store);
+      updateBucket(openingId, side, (b) => {
+        b.skippedLeafIds = b.skippedLeafIds.filter((id) => !targetLeafIds.includes(id));
+      });
     }
 
     function getAllOpenings() {
@@ -1074,6 +1781,16 @@
     const nextQueuedBtn = document.getElementById('next-queued-btn');
     const chooseBranchBtn = document.getElementById('choose-branch-btn');
 
+    const treeView = document.getElementById('tree-view');
+    const treeListEl = document.getElementById('tree-list');
+    const treeFilterEl = document.getElementById('tree-filter');
+    const chooserEl = document.getElementById('chooser');
+    const chooserTitleEl = document.getElementById('chooser-title');
+    const chooserMovesEl = document.getElementById('chooser-moves');
+    const chooserLearnBtn = document.getElementById('chooser-learn-btn');
+
+    const replayCardEl = document.getElementById('replay-card');
+
     const game = new Chess();
     let ground = null;
     let activeOpening = null;
@@ -1093,6 +1810,12 @@
     let totalUserMoves = 0;
     let firstTryCorrectMoves = 0;
     let missedMoveRecords = [];
+
+    let mode = 'drill'; // 'drill', 'learn' or 'surprise'
+    let surpriseScope = []; // leaf ids the surprise opponent may choose from
+    let replayLine = [];
+    let replayPly = 0;
+    let shownLastMove = null;
 
     function ensureBoardInitialized() {
       if (ground) return;
@@ -1128,6 +1851,8 @@
     function showHome() {
       if (pendingTimeout) clearTimeout(pendingTimeout);
       practiceView.classList.add('hidden');
+      treeView.classList.add('hidden');
+      chooserEl.classList.add('hidden');
       homeView.classList.remove('hidden');
       renderOpeningList();
     }
@@ -1189,6 +1914,21 @@
         practiceBtn.textContent = 'Practice';
         practiceBtn.addEventListener('click', () => launchOpening(op));
         actions.appendChild(practiceBtn);
+
+        const surpriseBtn = document.createElement('button');
+        surpriseBtn.type = 'button';
+        surpriseBtn.className = 'small';
+        surpriseBtn.textContent = 'Surprise Me';
+        surpriseBtn.addEventListener('click', () => {
+          launchOpening(op);
+          if (activeOpening !== op) return; // the PGN failed to load
+          pickerStack = [];
+          currentPickerNode = null;
+          closeChooser();
+          const leaves = getUnskippedLeavesUnder(activeTree.root);
+          startSurprise(leaves.length ? leaves : activeTree.leafNodes);
+        });
+        actions.appendChild(surpriseBtn);
 
         if (op.isCustom) {
           const delBtn = document.createElement('button');
@@ -1296,6 +2036,11 @@
         const shortComment = node.hint.length > 52 ? node.hint.slice(0, 49) + '...' : node.hint;
         return `${moveText} — ${shortComment}`;
       }
+      if (node.leafNodes && node.leafNodes.length === 1 && node.leafNodes[0].hint) {
+        const leafHint = node.leafNodes[0].hint;
+        const shortLeafHint = leafHint.length > 52 ? leafHint.slice(0, 49) + '...' : leafHint;
+        return `${moveText} — ${shortLeafHint}`;
+      }
       return moveText;
     }
 
@@ -1309,16 +2054,11 @@
       if (pendingTimeout) clearTimeout(pendingTimeout);
       const node = advancePastSingleMoveTrunk(rawNode);
 
-      if (node.children.length === 0) {
-        practiceQueue = [];
-        startDrillForLeaf(node);
-        return;
-      }
-
       if (pushCurrentToStack && currentPickerNode) {
         pickerStack.push(currentPickerNode);
       }
       currentPickerNode = node;
+      activeOpeningNameEl.textContent = activeOpening.name;
 
       boardSectionEl.classList.add('hidden');
       branchPickerCardEl.classList.remove('hidden');
@@ -1349,6 +2089,7 @@
         unskippedLeaves.length > 0 ? `Practice All (${unskippedLeaves.length})` : 'Practice All (0)';
 
       pickerEmptyMsgEl.classList.toggle('hidden', unskippedLeaves.length > 0);
+      document.getElementById('surprise-btn').disabled = unskippedLeaves.length === 0;
       branchListEl.innerHTML = '';
 
       for (const child of node.children) {
@@ -1358,8 +2099,12 @@
         const childSkippedCount = childLeaves.filter((l) => skippedSet.has(l.leafId)).length;
         const isFullySkipped = childLeaves.length > 0 && childSkippedCount === childLeaves.length;
 
+        const isEndLine = nextSplit.children.length === 0;
+        const lineStatus = isEndLine ? getLineStatus(bucket, nextSplit.leafId) : null;
+
         const row = document.createElement('div');
-        row.className = 'branch-row' + (isFullySkipped ? ' skipped' : '');
+        row.className = 'branch-row' + (isFullySkipped ? ' skipped' : '') +
+          (isEndLine ? ` end-line st-${lineStatus}` : '');
 
         const top = document.createElement('div');
         top.className = 'branch-row-top';
@@ -1378,7 +2123,9 @@
         }
 
         const isAllChildDone = childLeaves.length > 0 && childDone === childLeaves.length;
-        badgeWrap.innerHTML += `<span class="badge ${isAllChildDone ? 'done' : ''}">${childDone}/${childLeaves.length} done</span>`;
+        badgeWrap.innerHTML += isEndLine
+          ? `<span class="badge">${STATUS_LABELS[lineStatus]}</span>`
+          : `<span class="badge ${isAllChildDone ? 'done' : ''}">${childDone}/${childLeaves.length} done</span>`;
 
         top.appendChild(titleEl);
         top.appendChild(badgeWrap);
@@ -1393,19 +2140,28 @@
         const actions = document.createElement('div');
         actions.className = 'opening-actions';
 
-        const selectBtn = document.createElement('button');
-        selectBtn.type = 'button';
-        selectBtn.className = 'small primary';
-        selectBtn.disabled = isFullySkipped;
-        selectBtn.textContent = nextSplit.children.length === 0 ? 'Drill Line' : 'Select Branch';
-        selectBtn.addEventListener('click', () => {
-          if (nextSplit.children.length === 0) {
+        const addAction = (label, primary, onClick) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'small' + (primary ? ' primary' : '');
+          btn.disabled = isFullySkipped;
+          btn.textContent = label;
+          btn.addEventListener('click', onClick);
+          actions.appendChild(btn);
+        };
+
+        if (isEndLine) {
+          addAction('Learn Line', true, () => {
+            practiceQueue = [];
+            startLearnForLeaf(nextSplit);
+          });
+          addAction('Drill Line', false, () => {
             practiceQueue = [];
             startDrillForLeaf(nextSplit);
-          } else {
-            openBranchPicker(nextSplit, true);
-          }
-        });
+          });
+        } else {
+          addAction('Select Branch', true, () => openBranchPicker(nextSplit, true));
+        }
 
         const skipBtn = document.createElement('button');
         skipBtn.type = 'button';
@@ -1416,7 +2172,6 @@
           openBranchPicker(currentPickerNode, false);
         });
 
-        actions.appendChild(selectBtn);
         actions.appendChild(skipBtn);
 
         row.appendChild(top);
@@ -1458,35 +2213,55 @@
       startDrillForLeaf(firstLeaf);
     });
 
+    document.getElementById('surprise-btn').addEventListener('click', () => {
+      if (!currentPickerNode) return;
+      const leaves = getUnskippedLeavesUnder(currentPickerNode);
+      if (leaves.length) startSurprise(leaves);
+    });
+
     function enterOpeningMode() {
       pickerStack = [];
       practiceQueue = [];
       if (activeTree.leafNodes.length > 1) {
         openBranchPicker(activeTree.root, false);
       } else {
-        startDrillForLeaf(activeTree.leafNodes[0] || null);
+        // Only one line: show the start position and ask what to do with it.
+        practiceQueue = [];
+        startDrillForLeaf(activeTree.leafNodes[0]);
+        openChooser(activeTree.leafNodes[0], {
+          learn: () => startLearnForLeaf(activeTree.leafNodes[0]),
+          drill: () => startDrillForLeaf(activeTree.leafNodes[0]),
+          cancel: showHome
+        });
       }
     }
 
-    function launchOpening(openingObj) {
-      try {
-        activeTree = parsePgnToTree(openingObj.pgn);
-      } catch (err) {
-        alert(`Could not load opening PGN: ${err.message}`);
-        return;
-      }
-
+    function openPracticeView(openingObj, tree, side) {
+      activeTree = tree;
       activeOpening = openingObj;
-      userColor = openingObj.defaultSide === 'black' ? 'black' : 'white';
+      userColor = side;
       activeOpeningNameEl.textContent = openingObj.name;
 
       playWhiteBtn.classList.toggle('active', userColor === 'white');
       playBlackBtn.classList.toggle('active', userColor === 'black');
 
       homeView.classList.add('hidden');
+      treeView.classList.add('hidden');
       practiceView.classList.remove('hidden');
 
       ensureBoardInitialized();
+    }
+
+    function launchOpening(openingObj) {
+      let tree;
+      try {
+        tree = parsePgnToTree(openingObj.pgn);
+      } catch (err) {
+        alert(`Could not load opening PGN [${openingObj.name}]: ${err.message}`);
+        return;
+      }
+
+      openPracticeView(openingObj, tree, openingObj.defaultSide === 'black' ? 'black' : 'white');
       enterOpeningMode();
     }
 
@@ -1549,6 +2324,7 @@
 
     function syncBoard(lastMove = null, shapes = []) {
       if (!ground) return;
+      shownLastMove = lastMove;
       const turnColor = game.turn() === 'w' ? 'white' : 'black';
       const canUserMove = !isLocked && turnColor === userColor && currentNode && currentNode.children.length > 0;
 
@@ -1590,20 +2366,24 @@
 
     function showBranchSummary() {
       isLocked = true;
-      syncBoard(ground.state.lastMove);
+      syncBoard(shownLastMove);
 
       if (currentNode && currentNode.leafId) {
-        markLeafCompleted(activeOpening.id, userColor, currentNode.leafId);
+        markLeafDrilled(activeOpening.id, userColor, currentNode.leafId, missedMoveRecords.length === 0);
       }
 
       statusCardEl.classList.add('hidden');
       boardControlsEl.classList.add('hidden');
       summaryCardEl.classList.remove('hidden');
 
+      const reached = currentNode;
       summaryHeadingEl.textContent =
-        practiceQueue.length > 0
-          ? `Branch Complete (${practiceQueue.length} left in queue)`
-          : 'Branch Summary';
+        mode === 'surprise'
+          ? `That was: ${getLineName(reached) || reached.shortLine}`
+          : practiceQueue.length > 0
+            ? `Branch Complete (${practiceQueue.length} left in queue)`
+            : 'Branch Summary';
+      document.getElementById('retry-branch-btn').textContent = mode === 'surprise' ? 'New Surprise' : 'Retry Branch';
 
       const accuracy =
         totalUserMoves > 0 ? Math.round((firstTryCorrectMoves / totalUserMoves) * 100) : 100;
@@ -1621,6 +2401,10 @@
         for (const item of missedMoveRecords) {
           const li = document.createElement('li');
           li.textContent = `${item.moveLabel}: expected ${item.expected} (${item.reason})`;
+          li.addEventListener('click', () => {
+            goToReplayPly(item.ply + 1);
+            replayCardEl.scrollIntoView({ block: 'nearest' });
+          });
           summaryReviewListEl.appendChild(li);
         }
       }
@@ -1629,6 +2413,7 @@
 
       const nextUncompleted = findNextUncompletedLeaf();
       const showNextUncompleted =
+        mode !== 'surprise' &&
         practiceQueue.length === 0 &&
         nextUncompleted &&
         (!currentNode || nextUncompleted.leafId !== currentNode.leafId);
@@ -1636,24 +2421,66 @@
       nextUncompletedBtn.dataset.leafId = nextUncompleted ? nextUncompleted.leafId : '';
 
       chooseBranchBtn.classList.toggle('hidden', activeTree.leafNodes.length <= 1);
+      showReplay(reached);
     }
 
     function recordTurnIssue(reason) {
       if (!turnHadMistakeOrHelp) {
         turnHadMistakeOrHelp = true;
-        const expected = currentNode.children.map((n) => n.san).join(' or ');
+        const expected = getExpectedNodes().map((n) => n.san).join(' or ');
         missedMoveRecords.push({
           moveLabel: formatCurrentMoveLabel(),
           expected,
-          reason
+          reason,
+          ply: game.history().length // replay position just before the missed move
         });
       }
     }
 
+    // The next move on the line being learned or drilled.
+    function getTargetChild() {
+      return currentNode.children.find((c) => c.leafIds.includes(activeLeafTarget.leafId));
+    }
+
+    // Moves accepted from the user in this position.
+    function getExpectedNodes() {
+      if (mode !== 'surprise') return [getTargetChild()];
+      return currentNode.children.filter((c) => c.leafIds.some((id) => surpriseScope.includes(id)));
+    }
+
+    // Picks a random end line, so every line is equally likely.
+    function pickSurpriseChild() {
+      const inScope = currentNode.leafIds.filter((id) => surpriseScope.includes(id));
+      const pool = inScope.length ? inScope : currentNode.leafIds;
+      const id = pool[Math.floor(Math.random() * pool.length)];
+      return currentNode.children.find((c) => c.leafIds.includes(id));
+    }
+
+    function getPath(node) {
+      const path = [];
+      for (let n = node; n && n.parent; n = n.parent) path.unshift(n);
+      return path;
+    }
+
+    function getMoveNote(node) {
+      const path = getPath(node);
+      const note = MOVE_NOTES[path.map((n) => n.san).join(' ')];
+      if (note) return note;
+      return node.hint || '';
+    }
+
+    // The closest PGN comment to the end of the line serves as its name.
+    function getLineName(leaf) {
+      for (let node = leaf; node && node.parent; node = node.parent) {
+        if (node.hint) return node.hint;
+      }
+      return '';
+    }
+
     function playOpponentMove(branchNode) {
       isLocked = true;
-      syncBoard(ground.state.lastMove);
-      setStatus('', 'Opponent is responding...', `Playing ${branchNode.san}...`);
+      syncBoard(shownLastMove);
+      setStatus('', 'Opponent is responding...', mode === 'learn' ? 'Watch their move.' : `Playing ${branchNode.san}...`);
 
       pendingTimeout = setTimeout(() => {
         const move = game.move(branchNode.san);
@@ -1662,13 +2489,101 @@
         const lastMove = move ? [move.from, move.to] : null;
         syncBoard(lastMove);
 
-        if (currentNode.children.length === 0) {
+        if (mode === 'learn') {
+          const why = getMoveNote(branchNode);
+          learnTurn(`Opponent played ${branchNode.san}.${why ? ` ${why}` : ''}\n\n`);
+        } else if (currentNode.children.length === 0) {
           showBranchSummary();
         } else {
           turnHadMistakeOrHelp = false;
           promptUserTurn(`Opponent played ${branchNode.san}. Your move!`);
         }
-      }, 420);
+      }, mode === 'learn' ? 800 : 420);
+    }
+
+    function describeMove(move) {
+      const names = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+      const piece = names[move.piece];
+      if (move.san.startsWith('O-O')) {
+        const wing = move.san.startsWith('O-O-O') ? 'queenside' : 'kingside';
+        return `Castle ${wing}: move your king from ${move.from} to ${move.to}.`;
+      }
+      const promo = move.promotion ? ` and promote to a ${names[move.promotion]}` : '';
+      if (move.captured) {
+        return `Capture the ${names[move.captured]} on ${move.to} with your ${piece} from ${move.from}${promo}.`;
+      }
+      return `Move your ${piece} from ${move.from} to ${move.to}${promo}.`;
+    }
+
+    // Shows the next move of the lesson, or plays the opponent's reply.
+    function learnTurn(prefix = '') {
+      if (currentNode.children.length === 0) {
+        finishLearn();
+        return;
+      }
+
+      const next = getTargetChild();
+      const turnColor = game.turn() === 'w' ? 'white' : 'black';
+      if (turnColor !== userColor) {
+        playOpponentMove(next);
+        return;
+      }
+
+      const move = new Chess(game.fen()).move(next.san);
+      syncBoard(shownLastMove, getMoveArrow(next.san));
+      const why = getMoveNote(next);
+      setStatus(
+        '',
+        `Play ${formatMovePly(next.ply, next.san)}`,
+        `${prefix}${describeMove(move)} Follow the green arrow.${why ? `\nWhy: ${why}` : ''}`
+      );
+    }
+
+    function finishLearn() {
+      isLocked = true;
+      syncBoard(shownLastMove);
+      markLeafLearned(activeOpening.id, userColor, currentNode.leafId);
+      boardControlsEl.classList.add('hidden');
+
+      const leaf = currentNode;
+      const name = getLineName(leaf);
+      setStatus(
+        'good',
+        'Good job! Want to practice now?',
+        (name ? `You've learned the ${name} line.` : "You've learned this line.") +
+          (getMoveNote(leaf) ? `\nLast move, ${leaf.san}: ${getMoveNote(leaf)}` : ''),
+        [
+          { label: 'Drill This Line', primary: true, onClick: () => startDrillForLeaf(leaf) },
+          { label: 'Home', onClick: showHome }
+        ]
+      );
+      showReplay(leaf);
+    }
+
+    function onLearnMove(orig, dest) {
+      const next = getTargetChild();
+      const expected = new Chess(game.fen()).move(next.san);
+
+      if (expected.from !== orig || expected.to !== dest) {
+        syncBoard(shownLastMove, getMoveArrow(next.san));
+        setStatus('warn', `Play ${formatMovePly(next.ply, next.san)}`, `Not quite. ${describeMove(expected)} Follow the green arrow.`);
+        return;
+      }
+
+      game.move(next.san);
+      currentNode = next;
+      isLocked = true;
+      syncBoard([orig, dest]);
+
+      if (currentNode.children.length === 0) {
+        finishLearn();
+      } else {
+        setStatus('good', `Nice! (${next.san})`, '');
+        pendingTimeout = setTimeout(() => {
+          isLocked = false;
+          learnTurn();
+        }, 450);
+      }
     }
 
     function promptUserTurn(customDetail = null) {
@@ -1677,51 +2592,20 @@
         return;
       }
 
-      const branchCount = currentNode.children.length;
-      const defaultMsg =
-        branchCount > 1
-          ? `Your turn (${branchCount} valid moves in this repertoire — play any of them).`
-          : 'Your turn — find the opening move.';
-
-      setStatus('', 'Your turn', customDetail || defaultMsg);
+      setStatus('', 'Your turn', customDetail || 'Your turn — find the opening move.');
     }
 
     function advanceAfterUserTurn() {
-      const choices = currentNode.children;
-      if (choices.length === 0) {
+      if (currentNode.children.length === 0) {
         showBranchSummary();
         return;
       }
-
-      if (choices.length === 1) {
-        playOpponentMove(choices[0]);
-      } else {
-        if (activeLeafTarget && activeLeafTarget.leafId) {
-          const matchingLeafChild = choices.find((c) => c.leafIds.includes(activeLeafTarget.leafId));
-          if (matchingLeafChild) {
-            playOpponentMove(matchingLeafChild);
-            return;
-          }
-        }
-
-        isLocked = true;
-        syncBoard(ground.state.lastMove);
-        setStatus(
-          '',
-          'Choose opponent branch',
-          'Multiple opponent replies exist here. Pick which branch to continue:',
-          choices.map((branch, idx) => ({
-            label: branch.san,
-            primary: idx === 0,
-            onClick: () => playOpponentMove(branch)
-          }))
-        );
-      }
+      playOpponentMove(mode === 'surprise' ? pickSurpriseChild() : getTargetChild());
     }
 
     function handleWrongMove(attemptedSan) {
       recordTurnIssue(`played ${attemptedSan}`);
-      const expectedNodes = currentNode.children;
+      const expectedNodes = getExpectedNodes();
 
       setStatus(
         'bad',
@@ -1731,14 +2615,8 @@
           {
             label: 'Get Hint?',
             onClick: () => {
-              const hintText = expectedNodes
-                .map((n) => {
-                  if (n.hint) return n.hint;
-                  const pieceLetter = n.san[0];
-                  const pieceNames = { N: 'Knight', B: 'Bishop', R: 'Rook', Q: 'Queen', K: 'King', O: 'King (castle)' };
-                  return `Move your ${pieceNames[pieceLetter] || 'pawn'}.`;
-                })
-                .join(' / ');
+              const pieceNames = { N: 'Knight', B: 'Bishop', R: 'Rook', Q: 'Queen', K: 'King', O: 'King (castle)' };
+              const hintText = [...new Set(expectedNodes.map((n) => `Move your ${pieceNames[n.san[0]] || 'pawn'}.`))].join(' / ');
 
               setStatus('warn', 'Hint', hintText, [
                 {
@@ -1759,10 +2637,9 @@
 
     function revealAnswer() {
       recordTurnIssue('revealed answer');
-      const expectedNodes = currentNode.children;
+      const expectedNodes = getExpectedNodes();
       const answerList = expectedNodes.map((n) => n.san).join(' or ');
-      const arrows = expectedNodes.flatMap((n) => getMoveArrow(n.san));
-      syncBoard(ground.state.lastMove, arrows);
+      syncBoard(shownLastMove, expectedNodes.flatMap((n) => getMoveArrow(n.san)));
 
       setStatus(
         'warn',
@@ -1774,17 +2651,22 @@
 
     function onUserMove(orig, dest) {
       if (isLocked) {
-        syncBoard(ground.state.lastMove);
+        syncBoard(shownLastMove);
+        return;
+      }
+
+      if (mode === 'learn') {
+        onLearnMove(orig, dest);
         return;
       }
 
       const candidate = game.move({ from: orig, to: dest, promotion: 'q' });
       if (!candidate) {
-        syncBoard(ground.state.lastMove);
+        syncBoard(shownLastMove);
         return;
       }
 
-      const matchedChild = currentNode.children.find((child) => child.san === candidate.san);
+      const matchedChild = getExpectedNodes().find((child) => child.san === candidate.san);
 
       if (matchedChild) {
         totalUserMoves++;
@@ -1806,14 +2688,25 @@
         }
       } else {
         game.undo();
-        syncBoard(ground.state.lastMove, []);
-        handleWrongMove(candidate.san);
+        syncBoard(shownLastMove, []);
+        if (currentNode.children.some((child) => child.san === candidate.san)) {
+          // A repertoire move, but from another line: ask again without counting a miss.
+          setStatus('warn', `${candidate.san} is a different line`, 'That move is in your repertoire, but not in the lines being practiced now. Try another.', [
+            { label: 'Show Answer', onClick: () => revealAnswer() }
+          ]);
+        } else {
+          handleWrongMove(candidate.san);
+        }
       }
     }
 
-    function startDrillForLeaf(leafNode = null) {
+    function resetBoardForLine(leafNode) {
       if (pendingTimeout) clearTimeout(pendingTimeout);
       activeLeafTarget = leafNode;
+      const lineName = mode === 'surprise' ? 'Surprise' : getLineName(leafNode);
+      activeOpeningNameEl.textContent = lineName ? `${activeOpening.name} · ${lineName}` : activeOpening.name;
+      replayCardEl.classList.add('hidden');
+      document.getElementById('reset-btn').textContent = mode === 'surprise' ? 'New Surprise' : 'Restart Line';
 
       branchPickerCardEl.classList.add('hidden');
       boardSectionEl.classList.remove('hidden');
@@ -1840,16 +2733,108 @@
       boardControlsEl.classList.remove('hidden');
 
       syncBoard(null, []);
+    }
+
+    function startDrillForLeaf(leafNode) {
+      mode = 'drill';
+      resetBoardForLine(leafNode);
 
       const sideToMove = game.turn() === 'w' ? 'white' : 'black';
       if (sideToMove === userColor) {
-        const lineNote = leafNode
-          ? `Target line: ${leafNode.shortLine}`
-          : `You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`;
-        promptUserTurn(lineNote);
+        const name = getLineName(leafNode);
+        promptUserTurn(
+          name
+            ? `Drilling: ${name}. Play the first move.`
+            : `You are ${userColor === 'white' ? 'White' : 'Black'}. Play the first move.`
+        );
       } else {
         advanceAfterUserTurn();
       }
+    }
+
+    function startSurprise(leaves) {
+      mode = 'surprise';
+      surpriseScope = leaves.map((l) => l.leafId);
+      practiceQueue = [];
+      resetBoardForLine(null);
+
+      if ((game.turn() === 'w' ? 'white' : 'black') === userColor) {
+        promptUserTurn('Surprise mode: the opponent chooses the line. Play the first move.');
+      } else {
+        advanceAfterUserTurn();
+      }
+    }
+
+    function restartCurrent() {
+      if (mode === 'surprise') {
+        startSurprise(activeTree.leafNodes.filter((l) => surpriseScope.includes(l.leafId)));
+      } else if (mode === 'learn') {
+        startLearnForLeaf(activeLeafTarget);
+      } else {
+        startDrillForLeaf(activeLeafTarget);
+      }
+    }
+
+    // ---- Replay of a finished line ----
+    function showReplay(leaf) {
+      replayLine = getPath(leaf);
+      replayPly = replayLine.length;
+      replayCardEl.classList.remove('hidden');
+      renderReplay();
+    }
+
+    function renderReplay() {
+      const startFen = activeTree.headers.FEN;
+      const replay = startFen ? new Chess(startFen) : new Chess();
+      let move = null;
+      for (let i = 0; i < replayPly; i++) move = replay.move(replayLine[i].san);
+
+      // missedMoveRecords is only filled by drills and surprises.
+      const missed = missedMoveRecords.find((m) => m.ply === replayPly - 1);
+      const node = replayLine[replayPly - 1];
+
+      shownLastMove = move ? [move.from, move.to] : null;
+      ground.set({
+        fen: replay.fen(),
+        lastMove: shownLastMove || undefined,
+        turnColor: replay.turn() === 'w' ? 'white' : 'black',
+        drawable: { autoShapes: [] },
+        movable: { color: undefined, dests: new Map() }
+      });
+
+      document.getElementById('replay-title').textContent = node
+        ? `${formatMovePly(replayPly - 1, node.san)}  (${replayPly} of ${replayLine.length})`
+        : 'Start position';
+      const parts = [];
+      if (missed) parts.push(`⚠ You missed this one (${missed.reason}).`);
+      if (node) parts.push(getMoveNote(node));
+      else parts.push('Step forward to replay the line.');
+      document.getElementById('replay-note').textContent = parts.filter(Boolean).join('\n');
+
+      for (const id of ['replay-first-btn', 'replay-prev-btn']) document.getElementById(id).disabled = replayPly === 0;
+      for (const id of ['replay-next-btn', 'replay-last-btn']) document.getElementById(id).disabled = replayPly === replayLine.length;
+    }
+
+    function goToReplayPly(ply) {
+      replayPly = Math.max(0, Math.min(replayLine.length, ply));
+      renderReplay();
+    }
+
+    document.getElementById('replay-first-btn').addEventListener('click', () => goToReplayPly(0));
+    document.getElementById('replay-prev-btn').addEventListener('click', () => goToReplayPly(replayPly - 1));
+    document.getElementById('replay-next-btn').addEventListener('click', () => goToReplayPly(replayPly + 1));
+    document.getElementById('replay-last-btn').addEventListener('click', () => goToReplayPly(replayLine.length));
+    document.addEventListener('keydown', (e) => {
+      if (replayCardEl.classList.contains('hidden') || practiceView.classList.contains('hidden')) return;
+      if (e.key === 'ArrowLeft') goToReplayPly(replayPly - 1);
+      if (e.key === 'ArrowRight') goToReplayPly(replayPly + 1);
+    });
+
+    function startLearnForLeaf(leafNode) {
+      mode = 'learn';
+      resetBoardForLine(leafNode);
+      const name = getLineName(leafNode);
+      learnTurn(name ? `Learning: ${name}. ` : '');
     }
 
     playWhiteBtn.addEventListener('click', () => {
@@ -1883,8 +2868,8 @@
       enterOpeningMode();
     });
 
-    document.getElementById('reset-btn').addEventListener('click', () => startDrillForLeaf(activeLeafTarget));
-    document.getElementById('retry-branch-btn').addEventListener('click', () => startDrillForLeaf(activeLeafTarget));
+    document.getElementById('reset-btn').addEventListener('click', restartCurrent);
+    document.getElementById('retry-branch-btn').addEventListener('click', restartCurrent);
     document.getElementById('back-home-btn').addEventListener('click', showHome);
     document.getElementById('summary-home-btn').addEventListener('click', showHome);
 
@@ -1892,6 +2877,286 @@
       orientation = orientation === 'white' ? 'black' : 'white';
       if (ground) ground.set({ orientation });
     });
+
+    // =========================================================================
+    // 8. LEARN / DRILL CHOOSER
+    // =========================================================================
+    let chooserHandlers = null;
+
+    function openChooser(leaf, handlers) {
+      chooserHandlers = handlers;
+      chooserTitleEl.textContent = getLineName(leaf) || 'This line';
+      chooserMovesEl.textContent = leaf.shortLine;
+      chooserEl.classList.remove('hidden');
+      chooserLearnBtn.focus();
+    }
+
+    function closeChooser(choice) {
+      chooserEl.classList.add('hidden');
+      const handlers = chooserHandlers;
+      chooserHandlers = null;
+      if (handlers && handlers[choice]) handlers[choice]();
+    }
+
+    chooserLearnBtn.addEventListener('click', () => closeChooser('learn'));
+    document.getElementById('chooser-drill-btn').addEventListener('click', () => closeChooser('drill'));
+    document.getElementById('chooser-cancel-btn').addEventListener('click', () => closeChooser('cancel'));
+    chooserEl.addEventListener('click', (e) => {
+      if (e.target === chooserEl) closeChooser('cancel');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !chooserEl.classList.contains('hidden')) closeChooser('cancel');
+    });
+
+    // =========================================================================
+    // 9. OPENING TREE DIAGRAM
+    // =========================================================================
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const NODE_W = 164;
+    const COL_GAP = 26;
+    const ROW_GAP = 10;
+    const INDENT = 20;
+    const treeSides = {}; // openingId -> side shown in the tree
+
+    // Collapses each run of moves without a split into one diagram box.
+    function buildSegment(firstNode) {
+      const moves = [firstNode];
+      let last = firstNode;
+      while (last.children.length === 1) {
+        last = last.children[0];
+        moves.push(last);
+      }
+      return { moves, last, children: last.children.map(buildSegment) };
+    }
+
+    function wrapText(text, maxChars) {
+      const lines = [];
+      for (const word of text.split(' ')) {
+        const current = lines[lines.length - 1];
+        if (current !== undefined && `${current} ${word}`.length <= maxChars) {
+          lines[lines.length - 1] = `${current} ${word}`;
+        } else {
+          lines.push(word);
+        }
+      }
+      return lines;
+    }
+
+    function segmentText(moves) {
+      // Keep each move number attached to its move when wrapping.
+      return moves
+        .map((n, i) => {
+          if (n.ply % 2 === 0) return `${n.ply / 2 + 1}.\u00a0${n.san}`;
+          return i === 0 ? `${(n.ply + 1) / 2}...\u00a0${n.san}` : n.san;
+        })
+        .join(' ');
+    }
+
+    function measureSegment(seg, bucket, depth, widthAt) {
+      const isLeaf = seg.children.length === 0;
+      seg.width = widthAt(depth);
+      const chars = Math.floor((seg.width - 16) / 6.5);
+      const rows = [];
+      if (isLeaf) {
+        const name = getLineName(seg.last);
+        if (name) wrapText(name, chars - 2).forEach((t) => rows.push({ text: t, cls: 'name' }));
+      }
+      if (seg.moves.length) wrapText(segmentText(seg.moves), chars).forEach((t) => rows.push({ text: t, cls: '' }));
+      else rows.push({ text: 'Start', cls: '' });
+      if (isLeaf) {
+        seg.status = getLineStatus(bucket, seg.last.leafId);
+        rows.push({ text: STATUS_LABELS[seg.status], cls: 'status' });
+      }
+      seg.rows = rows;
+      seg.height = rows.length * 15 + 12;
+      seg.children.forEach((c) => measureSegment(c, bucket, depth + 1, widthAt));
+      const childrenHeight =
+        seg.children.reduce((sum, c) => sum + c.span, 0) + ROW_GAP * Math.max(0, seg.children.length - 1);
+      seg.childrenHeight = childrenHeight;
+      seg.span = Math.max(seg.height, childrenHeight);
+    }
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+      return el;
+    }
+
+    // Left-to-right diagram on wide screens, top-to-bottom on phones.
+    function buildTreeSvg(opening, tree, side, available) {
+      const bucket = getProgressBucket(opening.id, side);
+      const skipped = new Set(bucket.skippedLeafIds);
+      const { root } = tree;
+      const top = root.children.length === 1
+        ? buildSegment(root.children[0])
+        : { moves: [], last: root, children: root.children.map(buildSegment) };
+      const vertical = available < 640;
+      measureSegment(top, bucket, 0, vertical ? (d) => Math.max(130, available - d * INDENT - 4) : () => NODE_W);
+
+      const svg = svgEl('svg');
+      let maxRight = 0;
+      let maxBottom = 0;
+
+      function drawBox(seg, x, y) {
+        maxRight = Math.max(maxRight, x + seg.width);
+        maxBottom = Math.max(maxBottom, y + seg.height);
+        const isLeaf = seg.children.length === 0;
+        const isSkipped = seg.last.leafIds.every((id) => skipped.has(id));
+        const g = svgEl('g', {
+          class: 'tree-node' + (isLeaf ? ` leaf st-${seg.status}` : '') + (isSkipped ? ' skipped' : ''),
+          tabindex: '0',
+          role: 'button',
+          'aria-label': isLeaf
+            ? `${getLineName(seg.last) || seg.last.shortLine}: ${STATUS_LABELS[seg.status]}`
+            : `Open branch ${seg.last.prefixLine || opening.name}`
+        });
+        g.appendChild(svgEl('rect', { x, y, width: seg.width, height: seg.height, rx: 8 }));
+
+        seg.rows.forEach((row, i) => {
+          const text = svgEl('text', { x: x + 9, y: y + 19 + i * 15, class: row.cls });
+          text.textContent = row.text;
+          g.appendChild(text);
+        });
+
+        const activate = () => {
+          if (isLeaf) {
+            const start = (begin) => {
+              openPracticeView(opening, tree, side);
+              pickerStack = [];
+              currentPickerNode = null;
+              practiceQueue = [];
+              begin(seg.last);
+            };
+            openChooser(seg.last, {
+              learn: () => start(startLearnForLeaf),
+              drill: () => start(startDrillForLeaf)
+            });
+          } else {
+            openPracticeView(opening, tree, side);
+            pickerStack = [];
+            practiceQueue = [];
+            openBranchPicker(seg.last, false);
+          }
+        };
+        g.addEventListener('click', activate);
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+        svg.appendChild(g);
+      }
+
+      const link = (d) => svg.appendChild(svgEl('path', { class: 'tree-link', d }));
+
+      function drawAcross(seg, depth, yStart) {
+        const x = 2 + depth * (NODE_W + COL_GAP);
+        const y = yStart + (seg.span - seg.height) / 2;
+        let childY = yStart + (seg.span - seg.childrenHeight) / 2;
+        for (const child of seg.children) {
+          link(`M${x + NODE_W},${y + seg.height / 2} H${x + NODE_W + COL_GAP / 2} V${childY + child.span / 2} H${x + NODE_W + COL_GAP}`);
+          drawAcross(child, depth + 1, childY);
+          childY += child.span + ROW_GAP;
+        }
+        drawBox(seg, x, y);
+      }
+
+      // Returns the next free y position.
+      function drawDown(seg, depth, y) {
+        const x = 2 + depth * INDENT;
+        drawBox(seg, x, y);
+        let nextY = y + seg.height + ROW_GAP;
+        for (const child of seg.children) {
+          link(`M${x + 8},${y + seg.height} V${nextY + 16} H${x + INDENT}`);
+          nextY = drawDown(child, depth + 1, nextY);
+        }
+        return nextY;
+      }
+
+      if (vertical) drawDown(top, 0, 2);
+      else drawAcross(top, 0, 2);
+      svg.setAttribute('width', maxRight + 2);
+      svg.setAttribute('height', maxBottom + 2);
+      return svg;
+    }
+
+    function renderTreePanel(panel, opening) {
+      let tree;
+      try {
+        tree = parsePgnToTree(opening.pgn);
+      } catch {
+        return;
+      }
+      const side = treeSides[opening.id] || (opening.defaultSide === 'black' ? 'black' : 'white');
+      panel.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'tree-panel-head';
+      const title = document.createElement('h2');
+      title.textContent = opening.name;
+      const toggle = document.createElement('div');
+      toggle.className = 'side-toggle';
+      toggle.setAttribute('role', 'group');
+      toggle.setAttribute('aria-label', `Show ${opening.name} progress as`);
+      for (const color of ['white', 'black']) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'side-btn' + (side === color ? ' active' : '');
+        btn.textContent = color === 'white' ? 'White' : 'Black';
+        btn.addEventListener('click', () => {
+          treeSides[opening.id] = color;
+          renderTreePanel(panel, opening);
+        });
+        toggle.appendChild(btn);
+      }
+      head.append(title, toggle);
+
+      const scroll = document.createElement('div');
+      scroll.className = 'tree-scroll';
+      // Panel padding and border take 26px of the list width.
+      scroll.appendChild(buildTreeSvg(opening, tree, side, treeListEl.clientWidth - 26));
+      panel.append(head, scroll);
+    }
+
+    function renderTrees() {
+      const openings = getAllOpenings();
+      const selected = treeFilterEl.value;
+
+      treeFilterEl.innerHTML = '';
+      treeFilterEl.add(new Option('All openings', ''));
+      for (const op of openings) treeFilterEl.add(new Option(op.name, op.id));
+      treeFilterEl.value = openings.some((op) => op.id === selected) ? selected : '';
+
+      treeListEl.innerHTML = '';
+      for (const op of openings) {
+        if (treeFilterEl.value && op.id !== treeFilterEl.value) continue;
+        const panel = document.createElement('div');
+        panel.className = 'tree-panel';
+        renderTreePanel(panel, op);
+        treeListEl.appendChild(panel);
+      }
+    }
+
+    function showTree() {
+      if (pendingTimeout) clearTimeout(pendingTimeout);
+      homeView.classList.add('hidden');
+      practiceView.classList.add('hidden');
+      treeView.classList.remove('hidden');
+      renderTrees();
+      window.scrollTo(0, 0);
+    }
+
+    treeFilterEl.addEventListener('change', renderTrees);
+    let treeWidth = 0;
+    window.addEventListener('resize', () => {
+      if (treeView.classList.contains('hidden') || treeListEl.clientWidth === treeWidth) return;
+      treeWidth = treeListEl.clientWidth;
+      renderTrees();
+    });
+    document.getElementById('open-tree-btn').addEventListener('click', showTree);
+    document.getElementById('tree-home-btn').addEventListener('click', showHome);
+    document.getElementById('summary-tree-btn').addEventListener('click', showTree);
 
     showHome();
   </script>
