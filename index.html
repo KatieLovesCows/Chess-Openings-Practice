@@ -569,7 +569,7 @@
       </div>
 
       <div id="opening-list" class="opening-list"></div>
-      <div class="last-updated">Updated Dec 12, 2026, 5:47 PM EST</div>
+      <div class="last-updated">Updated Dec 13, 2026, 10:46 AM EST</div>
     </section>
 
     <!-- PRACTICE VIEW -->
@@ -869,10 +869,10 @@
       const root = { children: [], san: 'Start', ply: -1 };
       let index = 0;
 
-      function parseSequence(startParentNode, startFen, startPly) {
-        let currentParent = startParentNode;
+      function parseSequence(lineParentNode, startFen, startPly) {
+        let currentParent = lineParentNode;
         let lastMoveNode = null;
-        let previousParent = startParentNode;
+        let previousParent = lineParentNode;
         let ply = startPly;
         const simGame = new Chess(startFen);
 
